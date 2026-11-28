@@ -59,7 +59,7 @@ function gen2(lo,hi){var M=(POOL2||[]).filter(function(m){return Date.parse(m.ko
 function sc(x){if(x.k&&S[x.k])return S[x.k];var l=x.eid&&LV[x.eid];if(l&&l.st=='post')return [l.h,l.a];return null}
 function st(tk){var w=0,l=0,v=0,od=1,ch=1;tk.L.forEach(function(x){od*=x.o;ch*=x.p;x.r=undefined;x.fs=null;var lv=x.eid&&LV[x.eid];
  if(lv&&lv.st=='void'){x.r=2;v++;return}var s=sc(x);
- if(x.c&&s){x.fs=s;x.r=okc(x.c,s[0],s[1])?1:0}else if(!x.c){var r=R[x.sl],q;if(r&&r.t){r.t.forEach(function(y){if(y[0]==x.f&&Math.abs(y[1]-x.p)<0.0006)q=y[2]});if(q===1||q===0)x.r=q}}
+ if(x.c&&s&&(x.c!='BOTH_H'||s.length>2)){x.fs=s;x.r=x.c=='BOTH_H'?((s[2]>=1&&s[0]+s[1]-s[2]>=1)?1:0):(okc(x.c,s[0],s[1])?1:0)}else if(!x.c){var r=R[x.sl],q;if(r&&r.t){r.t.forEach(function(y){if(y[0]==x.f&&Math.abs(y[1]-x.p)<0.0006)q=y[2]});if(q===1||q===0)x.r=q}}
  if(x.r===1)w++;else if(x.r===0)l++});
  tk.od=od;tk.ch=ch;tk.s=l?'l':(w+v==tk.L.length?'w':'p');return tk}
 function html(tk){var t=T,s=tk.s,lb_={w:t[10],l:t[11],p:t[12]}[s],d=new Date(tk.ts);
@@ -105,7 +105,7 @@ document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.targe
  var cb=ev.target.closest&&ev.target.closest('.t3cp');if(cb){ev.preventDefault();ev.stopPropagation();cpy(cb.getAttribute('data-cp')||'',cb);return}
  var dl=ev.target.closest&&ev.target.closest('.t3x');if(dl){ev.preventDefault();var s=dl.getAttribute('data-sr');sv(ld().filter(function(x){return x.sr!==s}));draw()}});
 window.T3DRAW=draw;draw();res();setInterval(res,300000);
-})();</script></main><footer><div class="w">Solo información. Sin enlaces a casas de apuestas ni ofertas. +18. El juego puede crear adicción: juega con responsabilidad.<br><a href="../es/privacy.html">Privacidad</a> · <a href="../es/responsible-gambling.html">Juego responsable</a> · <a href="../es/contact.html">Contacto</a> · Actualizado 2026-11-28 22:26 CET</div></footer><script src="../assets/star.js?v=2026-10-31zz891"></script><script>(function(){function nk(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+})();</script></main><footer><div class="w">Solo información. Sin enlaces a casas de apuestas ni ofertas. +18. El juego puede crear adicción: juega con responsabilidad.<br><a href="../es/privacy.html">Privacidad</a> · <a href="../es/responsible-gambling.html">Juego responsable</a> · <a href="../es/contact.html">Contacto</a> · Actualizado 2026-11-28 22:58 CET</div></footer><script src="../assets/star.js?v=2026-10-31zz891"></script><script>(function(){function nk(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 var S=null,seen=new WeakSet();
 function data(){try{return (0,eval)('typeof D!=="undefined"?D:null')}catch(e){return null}}
 function lista(){if(window.TT2S)return new Set(window.TT2S);var DX=data();if(!DX||!DX.meciuri)return null;var s=new Set();
