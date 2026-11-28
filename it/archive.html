@@ -11,9 +11,9 @@ function cut(ts){var d=new Date(ts),c=new Date(d.getFullYear(),d.getMonth(),d.ge
 function fo(x){return x>=100?Math.round(x).toLocaleString('en-US').replace(/,/g,' '):x.toFixed(2)}
 function cet(iso,o){try{return new Date(iso).toLocaleString(lb,Object.assign({timeZone:'Europe/Berlin'},o))}catch(e){return iso}}
 function es(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function lab(x){if(!x.c)return x.lab||'';var w=W[lb]||W.en;return x.c.split('&').map(function(c){
+function lab(x){if(x.bg)return x.lab||x.c||'';if(!x.c)return x.lab||'';var w=W[lb]||W.en;return x.c.split('&').map(function(c){
  return c=='1'?w[0].replace('{t}',x.h):c=='2'?w[0].replace('{t}',x.a):c=='1X'?w[1].replace('{t}',x.h):c=='X2'?w[1].replace('{t}',x.a):c=='O15'?w[2]:c=='O25'?w[3]:c=='GG'?w[4]:c=='NG'?w[5]:c}).join(' & ')}
-function okc(c,h,a){return c.split('&').every(function(p){return p=='1'?h>a:p=='2'?a>h:p=='X'?h==a:p=='1X'?h>=a:p=='X2'?a>=h:p=='12'?h!=a:p=='O15'?h+a>=2:p=='O25'?h+a>=3:p=='O35'?h+a>=4:p=='GG'?(h>0&&a>0):p=='NG'?!(h>0&&a>0):false})}
+function okc(c,h,a){return c.split('&').every(function(p){return p=='1'?h>a:p=='2'?a>h:p=='X'?h==a:p=='1X'?h>=a:p=='X2'?a>=h:p=='12'?h!=a:p=='O15'?h+a>=2:p=='O25'?h+a>=3:p=='O35'?h+a>=4:p=='GG'?(h>0&&a>0):p=='NG'?!(h>0&&a>0):p=='U25'?h+a<=2:p=='U35'?h+a<=3:p=='U45'?h+a<=4:p=='H_O05'?h>=1:p=='A_O05'?a>=1:p=='H_O15'?h>=2:false})}
 var POOL=null,R={},S={},LV={};
 function cands(){var now=Date.now()+10*60000,out=[];(POOL||[]).forEach(function(m){if(Date.parse(m.ko)>now)out.push(m)});
  if(!out.length){var B={};document.querySelectorAll('main a.card[href*="match/"][data-ko]').forEach(function(c){var ko=Date.parse(c.getAttribute('data-ko'));if(!(ko>now))return;
@@ -65,7 +65,7 @@ function st(tk){var w=0,l=0,v=0,od=1,ch=1;tk.L.forEach(function(x){od*=x.o;ch*=x
 function html(tk){var t=T,s=tk.s,lb_={w:t[10],l:t[11],p:t[12]}[s],d=new Date(tk.ts);
  var cr=d.toLocaleDateString(lb,{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+d.toLocaleTimeString(lb,{hour:'2-digit',minute:'2-digit',hour12:false});
  var h='<div class="t3tk '+(s=='w'?'won':s=='l'?'lost':'')+'"><button class="t3x" type="button" title="'+es(t[20])+'" data-sr="'+es(tk.sr)+'">&times;</button>'
- +'<div class="t3hd"><span class="t3lg">THE<b>TEEP</b>3'+(tk.kind=='gn'?' <span class="t3gnb">1 GG · 1 NG</span>':'')+'</span><span class="t3sr">'+es(tk.sr)+'</span></div><div class="t3cr">'+es(t[18])+' <b>'+cr+'</b></div>'
+ +'<div class="t3hd"><span class="t3lg">THE<b>TEEP</b>3'+(tk.kind=='gn'?' <span class="t3gnb">1 GG · 1 NG</span>':tk.kind=='bg'?' <span class="t3gnb">BEST GAMES</span>':'')+'</span><span class="t3sr">'+es(tk.sr)+'</span></div><div class="t3cr">'+es(t[18])+' <b>'+cr+'</b></div>'
  +'<div class="t3big"><span class="t3gold">'+fo(tk.od)+'</span><small>'+es(t[6])+'</small></div><span class="t3kst '+s+'">'+es(lb_)+'</span>'
  +'<div class="t3k4"><div><small>'+es(t[5])+'</small><b>'+tk.L.length+'</b></div><div><small>'+es(t[7])+'</small><b>'+pcf(tk.ch*100)+'%</b></div>'
  +'<div><small>'+es(t[8])+'</small><b>'+d.toLocaleDateString(lb,{day:'2-digit',month:'2-digit',year:'numeric'})+'</b></div><div><small>'+es(t[9])+'</small><b>'+d.toLocaleTimeString(lb,{hour:'2-digit',minute:'2-digit',hour12:false})+'</b></div></div>'
@@ -94,7 +94,7 @@ function live(){var now=Date.now(),Q={};ld().forEach(function(tk){tk.L.forEach(f
    ty=(ev.status||c.status).type,nm=String(ty.name||'');LV[String(ev.id)]={h:+H.score||0,a:+A.score||0,st:/POSTPON|CANCEL|ABANDON|SUSPEND/.test(nm)?'void':ty.state,cl:(ev.status||c.status).displayClock}}catch(e){}})})}))}
 function res(){var k=Math.floor(Date.now()/300000);return Promise.all([gj(BASE+'assets/res.json?t='+k),gj(BASE+'assets/sc.json?t='+k),POOL?null:gj(BASE+'assets/tk.json?t='+k),POOL2?null:gj(BASE+'assets/tk2.json?t='+k)])
  .then(function(v){R=v[0]||R;S=v[1]||S;if(v[2])POOL=v[2];if(v[3])POOL2=v[3];return live()}).then(draw,draw)}
-document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('.t3go');if(g&&g.classList.contains('t3go2'))g=null;if(g){ev.preventDefault();
+document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('.t3go');if(g&&(g.classList.contains('t3go2')||g.classList.contains('t3go3')))g=null;if(g){ev.preventDefault();
  var lo=parseFloat((document.getElementById('t3lo').value||'').replace(',','.')),hi=parseFloat((document.getElementById('t3hi').value||'').replace(',','.')),m=document.getElementById('t3msg');
  if(!(lo>1)||!(hi>=lo)){m.textContent=T[17];return}var tk=gen(lo,hi);if(tk.err!==undefined){m.textContent=T[13].replace('{m}',MIN.toFixed(2)).replace('{a}',fo(lo)).replace('{b}',fo(tk.err));return}
  m.textContent='';var A=ld();A.push(tk);sv(A);draw();var a=document.getElementById('t3tka');if(a&&a.firstChild&&a.firstChild.scrollIntoView)a.firstChild.scrollIntoView({behavior:'smooth',block:'center'});return}
@@ -104,8 +104,8 @@ document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.targe
  m2.textContent='';var A2=ld();A2.push(tk2);sv(A2);draw();var a2=document.getElementById('t3tka');if(a2&&a2.firstChild&&a2.firstChild.scrollIntoView)a2.firstChild.scrollIntoView({behavior:'smooth',block:'center'});return}
  var cb=ev.target.closest&&ev.target.closest('.t3cp');if(cb){ev.preventDefault();ev.stopPropagation();cpy(cb.getAttribute('data-cp')||'',cb);return}
  var dl=ev.target.closest&&ev.target.closest('.t3x');if(dl){ev.preventDefault();var s=dl.getAttribute('data-sr');sv(ld().filter(function(x){return x.sr!==s}));draw()}});
-draw();res();setInterval(res,300000);
-})();</script></main><footer><div class="w">Solo informazione. Nessun link a bookmaker, nessuna offerta di scommesse. 18+. Il gioco può creare dipendenza - gioca responsabilmente.<br><a href="../it/privacy.html">Privacy</a> · <a href="../it/responsible-gambling.html">Gioco responsabile</a> · <a href="../it/contact.html">Contatti</a> · Aggiornato 2026-11-28 21:30 CET</div></footer><script src="../assets/star.js?v=2026-10-31zz891"></script><script>(function(){function nk(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+window.T3DRAW=draw;draw();res();setInterval(res,300000);
+})();</script></main><footer><div class="w">Solo informazione. Nessun link a bookmaker, nessuna offerta di scommesse. 18+. Il gioco può creare dipendenza - gioca responsabilmente.<br><a href="../it/privacy.html">Privacy</a> · <a href="../it/responsible-gambling.html">Gioco responsabile</a> · <a href="../it/contact.html">Contatti</a> · Aggiornato 2026-11-28 22:26 CET</div></footer><script src="../assets/star.js?v=2026-10-31zz891"></script><script>(function(){function nk(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 var S=null,seen=new WeakSet();
 function data(){try{return (0,eval)('typeof D!=="undefined"?D:null')}catch(e){return null}}
 function lista(){if(window.TT2S)return new Set(window.TT2S);var DX=data();if(!DX||!DX.meciuri)return null;var s=new Set();
