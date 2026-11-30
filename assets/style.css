@@ -351,3 +351,21 @@ border:3px solid currentColor;border-radius:10px;opacity:.92}
 .t3tk.lost{filter:saturate(.75)}
 @media(max-width:760px){.t3tks{grid-template-columns:1fr}.t3tk .t3big{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.t3gold{animation:none;background-position:50% 0}}
+
+/* [29zz961] POWER DNA rings: both teams on every match card, filling up when they come into view */
+.adnw961{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px}.adnw961 .adnr{display:flex;align-items:center;gap:8px;margin:0}
+.adnw961 .an{font-size:12px;color:var(--mut);min-width:84px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adnw961 .adn>div{width:40px;flex-basis:40px}.adnw961 .adn svg{width:36px;height:36px}.adnw961 .adn .l{font-size:8.5px}
+@keyframes t3ring961{from{stroke-dasharray:0 188.5}}
+.adn svg circle+circle,.adx svg circle+circle{animation:t3ring961 1.1s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+.t3in961 svg circle+circle{animation-play-state:running}
+.adn svg circle+circle+circle,.adx svg circle+circle+circle{animation-delay:.45s}
+.adn>div:nth-child(2) circle+circle,.adx>span:nth-child(2) circle+circle{animation-delay:.15s}
+.adn>div:nth-child(2) circle+circle+circle,.adx>span:nth-child(2) circle+circle+circle{animation-delay:.6s}
+.adn>div:nth-child(3) circle+circle,.adx>span:nth-child(3) circle+circle{animation-delay:.3s}
+.adn>div:nth-child(3) circle+circle+circle,.adx>span:nth-child(3) circle+circle+circle{animation-delay:.75s}
+.adn>div:nth-child(4) circle+circle,.adx>span:nth-child(4) circle+circle{animation-delay:.45s}
+.adn>div:nth-child(4) circle+circle+circle,.adx>span:nth-child(4) circle+circle+circle{animation-delay:.9s}
+.adn svg,.adx svg{transition:transform .25s ease,filter .25s ease}
+.adn>div:hover svg,.adx>span:hover svg{transform:scale(1.12);filter:drop-shadow(0 0 6px rgba(184,242,106,.55))}
+@media(prefers-reduced-motion:reduce){.adn svg circle,.adx svg circle{animation:none!important}}
