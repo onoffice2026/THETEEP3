@@ -369,3 +369,16 @@ border:3px solid currentColor;border-radius:10px;opacity:.92}
 .adn svg,.adx svg{transition:transform .25s ease,filter .25s ease}
 .adn>div:hover svg,.adx>span:hover svg{transform:scale(1.12);filter:drop-shadow(0 0 6px rgba(184,242,106,.55))}
 @media(prefers-reduced-motion:reduce){.adn svg circle,.adx svg circle{animation:none!important}}
+/* [29zz965] her 01:47 "toate cercurile sa fie animate nu statice - inventeaza ceva": after the fill, a spark keeps running around every ring,
+   the ring set breathes (soft glow) and the figure in the middle counts up when it comes into view */
+/* [29zz966] her 02:10 "cercurile duble ca marime - e f greu de citit": every ring twice as big */
+.adn>div{width:100px;flex:0 0 100px}.adn.m svg{width:92px;height:92px}.adn.b>div{width:116px;flex-basis:116px}.adn.b svg{width:108px;height:108px}
+.adn .l{font-size:11.5px}.adx{gap:4px}.adx svg{width:30px;height:30px}.adnr{grid-template-columns:120px auto}
+.adnw961 .adn>div,.adnw966 .adn>div{width:80px;flex-basis:80px}.adnw961 .adn svg,.adnw966 .adn svg{width:72px;height:72px}.adnw961 .adn .l,.adnw966 .adn .l{font-size:10.5px}
+@media(max-width:640px){.adn>div,.adnw961 .adn>div,.adnw966 .adn>div{width:68px;flex-basis:68px}.adn.m svg,.adn.b svg,.adnw961 .adn svg,.adnw966 .adn svg{width:62px;height:62px}.adn{gap:6px}.adx svg{width:24px;height:24px}}
+@keyframes t3k965{to{stroke-dashoffset:-188.5}}
+svg circle.t3k965{fill:none;stroke:#fff;stroke-opacity:.9;stroke-linecap:round;pointer-events:none}
+@keyframes t3b965{0%,100%{filter:drop-shadow(0 0 0 rgba(184,242,106,0))}50%{filter:drop-shadow(0 0 5px rgba(184,242,106,.55))}}
+.t3in961 svg{animation:t3b965 3.2s ease-in-out 1.3s infinite}
+.adn>div:nth-child(2n) svg{animation-delay:2.1s}
+@media(prefers-reduced-motion:reduce){.t3in961 svg{animation:none!important}svg circle.t3k965{display:none}}
