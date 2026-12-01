@@ -401,7 +401,7 @@ border:3px solid currentColor;border-radius:10px;opacity:.92}
 @media(max-width:640px){.adn>div,.adnw961 .adn>div,.adnw966 .adn>div{width:68px;flex-basis:68px}.adn.m svg,.adn.b svg,.adnw961 .adn svg,.adnw966 .adn svg{width:62px;height:62px}.adn{gap:6px}.adx svg{width:24px;height:24px}}
 @keyframes t3k965{to{stroke-dashoffset:-188.5}}
 svg circle.t3k965{fill:none;stroke:#fff;stroke-opacity:.9;stroke-linecap:round;pointer-events:none}
-@keyframes t3b965{0%,100%{filter:drop-shadow(0 0 0 rgba(184,242,106,0))}50%{filter:drop-shadow(0 0 5px rgba(184,242,106,.55))}}
-.t3in961 svg{animation:t3b965 3.2s ease-in-out 1.3s infinite}
-.adn>div:nth-child(2n) svg{animation-delay:2.1s}
-@media(prefers-reduced-motion:reduce){.t3in961 svg{animation:none!important}svg circle.t3k965{display:none}}
+/* [29zz970] her 03:01 "merge usor sacadat": the breathing glow (an animated filter on every ring) removed; the spark runs only on the big rings
+   that are on screen (paused when scrolled away), never on the tiny ones */
+.t3v970 svg circle.t3k965{animation-play-state:running!important}
+@media(prefers-reduced-motion:reduce){svg circle.t3k965{display:none}}
