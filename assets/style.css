@@ -259,7 +259,8 @@ html body .adnw961 .adn svg,html body .adnw966 .adn svg{max-width:54px}
 html body .adn .l{font-size:9.5px!important;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .adnr{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
 html body .adnw,html body .adnr{min-width:0;max-width:100%}
-@view-transition{navigation:auto}
+
+/* [29zz998] */.dsc998{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.dsc998b{display:inline-block;font-size:10.5px;line-height:1.5;padding:0 6px;border-radius:9px;border:1px solid rgba(128,128,128,.45);white-space:nowrap;cursor:help}.dsc998b.nst{background:rgba(140,140,140,.18)}.dsc998b.rel{background:rgba(220,60,60,.18)}.dsc998b.tit{background:rgba(230,180,30,.22)}.dsc998b.top{background:rgba(60,130,230,.18)}.dsc998b.new{background:rgba(150,90,220,.18)}.dsc998b.warn{background:rgba(240,120,0,.30);font-weight:700}.dsc998b.open{background:rgba(40,170,90,.25);font-weight:700}.dsc998p table{width:100%;font-size:13px}.dsc998p td,.dsc998p th{padding:3px 6px}@view-transition{navigation:auto}
 
 /* ===== THETEEP3 3D layer [29zz739] (only on THETEEP3) ===== */
 #t3bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .6s ease}#t3bg.on{opacity:1}#t3bg canvas{display:block;width:100vw;height:100vh}
