@@ -242,11 +242,23 @@ background:linear-gradient(180deg,#ffffff 0%,#e6e9ed 38%,#a3aab3 52%,#d5d9de 70%
 [data-cp] .adnw961,[data-cp] .adnw966{display:grid!important;gap:6px;min-width:0;max-width:100%}
 [data-cp] .adnw961 .adnr,[data-cp] .adnw966 .adnr{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;margin:0}
 [data-cp] .adnw961 .an,[data-cp] .adnw966 .an{min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-[data-cp] .adnw961 .adn,[data-cp] .adnw966 .adn{display:grid!important;grid-template-columns:repeat(4,minmax(0,76px));gap:6px;justify-content:start;min-width:0}
+[data-cp] .adnw961 .adn,[data-cp] .adnw966 .adn{display:grid!important;grid-template-columns:repeat(4,minmax(0,57px));gap:6px;justify-content:start;min-width:0}
 [data-cp] .adnw961 .adn>div,[data-cp] .adnw966 .adn>div{width:auto!important;flex:none!important;min-width:0}
-[data-cp] .adnw961 .adn svg,[data-cp] .adnw966 .adn svg{width:100%!important;height:auto!important;max-width:76px}
+[data-cp] .adnw961 .adn svg,[data-cp] .adnw966 .adn svg{width:100%!important;height:auto!important;max-width:57px}
 [data-cp] .adnw961 .adn .l,[data-cp] .adnw966 .adn .l{font-size:9.5px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [data-cp] .adnw961 .an,[data-cp] .adnw966 .an{color:var(--h);font-weight:700;font-size:12px}
+
+/* [29zz983] her 01-Dec 14:44: every ring 25% smaller, and the 4 rings of a team never leave their card (SuperPower, cards, team pages) */
+html body .adn{display:grid!important;grid-template-columns:repeat(4,minmax(0,69px));gap:8px;justify-content:start;max-width:100%;min-width:0}
+html body .adn.b{grid-template-columns:repeat(4,minmax(0,81px))}
+html body .adn>div{width:auto!important;flex:none!important;min-width:0}
+html body .adn svg{width:100%!important;height:auto!important;max-width:69px}
+html body .adn.b svg{max-width:81px}
+html body .adnw961 .adn,html body .adnw966 .adn{grid-template-columns:repeat(4,minmax(0,54px))}
+html body .adnw961 .adn svg,html body .adnw966 .adn svg{max-width:54px}
+html body .adn .l{font-size:9.5px!important;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .adnr{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+html body .adnw,html body .adnr{min-width:0;max-width:100%}
 @view-transition{navigation:auto}
 
 /* ===== THETEEP3 3D layer [29zz739] (only on THETEEP3) ===== */
