@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex"><style>html.ttl body{visibility:hidden}#ttg{visibility:visible;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0b0d12;font-family:system-ui,Segoe UI,Arial}#ttg form{background:#151922;border:1px solid #2a3140;border-radius:14px;padding:26px;width:min(300px,86vw);text-align:center;color:#eee}#ttg input{width:100%;box-sizing:border-box;margin:14px 0 10px;padding:10px;border-radius:8px;border:1px solid #39414f;background:#0f1218;color:#fff;font-size:16px;text-align:center}#ttg button{width:100%;padding:10px;border:0;border-radius:8px;background:#d8b4fe;color:#111;font-weight:700;cursor:pointer}</style><script>(function(){var K='tt2_ok',H='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';try{if(localStorage.getItem(K)===H)return}catch(e){}var r=document.documentElement;r.className+=' ttl';function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='ttg';d.innerHTML='<form><b style="letter-spacing:2px">THE<span style="color:var(--mov)">TEEP</span>3</b><input type="password" placeholder="password" autofocus><button>ENTER</button><div id="tte" style="color:#ff7b7b;font-size:13px;min-height:15px"></div></form>';document.body.appendChild(d);d.querySelector('form').onsubmit=function(ev){ev.preventDefault();sha(d.querySelector('input').value).then(function(h){if(h===H){try{localStorage.setItem(K,H)}catch(e){}r.className=r.className.replace(' ttl','');d.remove()}else{document.getElementById('tte').textContent='wrong password'}})}})})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEEP32 - ticket generator</title><meta name="robots" content="noindex"><link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#e9edf7;background:#060914}
+a{color:#5fd4e6;text-decoration:none}a:hover{color:#b8f26a}button,input{font-family:inherit}button{cursor:pointer}
+.wrap{min-height:100vh;background:radial-gradient(1200px 500px at 50% -120px,#121a33 0%,#060914 60%)}
+header{border-bottom:1px solid #1f2638;background:rgba(6,9,20,.88);position:sticky;top:0;z-index:5}
+.hd{max-width:1320px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:26px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px;color:#fff}.logo b{color:#d8b4fe;font-weight:900}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tab{height:32px;padding:0 14px;border-radius:999px;border:1px solid #1f2638;background:transparent;color:#9aa6c2;font-size:12px;font-weight:600}
+.tab.on{background:#5fd4e6;border-color:#5fd4e6;color:#060914}.sp{flex:1}
+.pm{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1px solid #1f2638;border-radius:999px}
+.lg{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#9aa6c2}
+.pmv{font-size:14px;font-weight:900;color:#b8f26a}
+.tb{height:30px;padding:0 13px;border-radius:999px;border:1px solid #1f2638;background:transparent;color:#e9edf7;font-size:11px;font-weight:700;letter-spacing:.06em}
+.tb:hover{border-color:#5fd4e6;color:#5fd4e6}.tb.ok{color:#b8f26a;border-color:#b8f26a}.tb.del{color:#f87171}
+main{max-width:1320px;margin:0 auto;padding:30px 28px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+aside{flex:1 1 280px;max-width:320px;display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #1f2638;border-radius:14px;background:rgba(12,20,36,.6);position:sticky;top:80px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #1f2638;border-radius:999px}
+.sw a,.sw span{height:28px;border-radius:999px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#9aa6c2}
+.sw span{background:#d8b4fe;color:#060914;font-weight:800}
+.ttl{font-size:15px;font-weight:800;color:#fff}.col{display:flex;flex-direction:column;gap:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{height:30px;padding:0 12px;border-radius:8px;background:transparent;font-size:11.5px;font-weight:600;border:1px solid #1f2638;color:#9aa6c2}
+.chip.on{border-color:var(--c,#5fd4e6);color:var(--c,#5fd4e6);background:rgba(95,212,230,.08)}
+.ib{width:30px;height:30px;border-radius:8px;border:1px solid #1f2638;background:transparent;color:#9aa6c2;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ib:hover{border-color:#5fd4e6;color:#5fd4e6}.num{font-size:18px;font-weight:900;min-width:22px;text-align:center}
+.in{height:36px;border-radius:8px;border:1px solid #1f2638;background:#151c2e;color:#5fd4e6;font:700 13px Inter,sans-serif;padding:0 12px;width:100%}
+.in.g{color:#f5c84c}input[type=range]{accent-color:#b8f26a;width:100%}
+.per{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.per .chip{padding:0}
+.per .chip.on{background:#5fd4e6;color:#060914;border-color:#5fd4e6}
+.fit{font-size:11.5px;color:#9aa6c2}.go{height:46px;border:0;border-radius:12px;background:#5fd4e6;color:#060914;font-size:13px;font-weight:900;letter-spacing:.08em}
+.go:hover{background:#b8f26a}
+section{flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.h1{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}.h1 b{font-size:22px;font-weight:800;color:#fff}
+.note{font-size:12px;color:#9aa6c2}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px}
+.tk{border:1px solid #1f2638;border-radius:14px;background:rgba(12,20,36,.72);overflow:hidden}
+.th{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 26px;border-bottom:1px solid #1f2638}
+.ser{font-size:15px;font-weight:900;color:#d8b4fe}.mk{font-size:12px;color:#9aa6c2}.big{font-size:20px;font-weight:900}
+.od{color:#f5c84c}.wr{color:#b8f26a}.st{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid}
+.WON{color:#4ade80;border-color:#4ade80}.LOST{color:#f87171;border-color:#f87171}.PENDING{color:#9aa6c2;border-color:#2a3350}.VOID{color:#9aa6c2;border-color:#2a3350}
+.lgr{display:grid;grid-template-columns:70px minmax(0,1fr) auto 60px 48px 112px;align-items:center;gap:16px;padding:16px 26px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tm{font-size:12px;font-weight:700;color:#9aa6c2}.mt{font-size:14.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgl{margin-top:3px}.pk{justify-self:start;padding:5px 11px;border-radius:999px;border:1px solid #c4b5fd;color:#c4b5fd;font-size:12px;font-weight:700;white-space:nowrap}
+.pk.g{border-color:#4ade80;color:#4ade80}.pk.w{background:rgba(74,222,128,.15)}.pk.l{background:rgba(248,113,113,.15);border-color:#f87171;color:#f87171}
+.o{font-size:15px;font-weight:900;color:#5fd4e6;text-align:right}.o i{font-style:normal;font-size:9px;color:#9aa6c2;margin-left:2px}
+.c{font-size:12px;font-weight:600;color:#9aa6c2;text-align:right}.acts{display:flex;gap:6px;justify-content:flex-end}
+.tf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 26px}.stk{width:84px;height:28px;border-radius:8px;border:1px solid #1f2638;background:#151c2e;color:#e9edf7;font:700 12px Inter,sans-serif;padding:0 8px}
+.msg{padding:14px 18px;border:1px dashed #2a3350;border-radius:12px;color:#9aa6c2;font-size:13px}
+.bbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px}
+.bb{border:1px solid #1f2638;border-radius:14px;background:rgba(12,20,36,.72);padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tier{text-align:left;padding:12px;border-radius:12px;border:1px solid #1f2638;background:#0c1424;color:#e9edf7;display:flex;flex-direction:column;gap:6px}
+.tier:hover{border-color:#5fd4e6}.tier .lg{color:var(--c)}.tier span{font-size:12px;line-height:1.45}.tier b{font-size:17px;font-weight:900;color:#f5c84c}
+.ar{display:flex;align-items:center;gap:12px;padding:12px 0 12px 12px;border-left:2px solid #2a3350;border-bottom:1px solid rgba(255,255,255,.04)}
+footer{text-align:center;padding:0 0 28px;font-size:11px;color:#9aa6c2}
+@media (max-width:760px){.lgr{grid-template-columns:52px minmax(0,1fr) 56px;row-gap:8px}.lgr .c{display:none}.lgr .pk{grid-column:2}.lgr .acts{grid-column:1/-1;justify-content:flex-start}aside{position:static;max-width:none}}
+/* TEEP32: the Kooko image - big type, underlined tabs, open panels */
+body.t22 .wrap{background:linear-gradient(180deg,#0b1222 0%,#060914 100%)}
+body.t22 .logo{font-size:32px}body.t22 .logo b{color:#5fd4e6}body.t22 .logo u{text-decoration:none;color:#d8b4fe}
+body.t22 .tabs{flex:1;justify-content:center;flex-wrap:nowrap}body.t22 .tab{height:52px;padding:0 14px;white-space:nowrap;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:16px;font-weight:500;color:#c7cce0;background:transparent}
+body.t22 .tab.on{border-bottom-color:#5fd4e6;color:#fff;background:transparent}
+body.t22 aside{border:0;border-right:1px solid #1f2638;border-radius:0;background:transparent;padding:26px 18px 22px 0}
+body.t22 .ttl{font-size:26px;font-weight:700}body.t22 .lg{font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;color:#c7cce0}
+body.t22 .chip{border-radius:999px;font-size:14px;font-weight:400;border-color:#2a3350;color:#c7cce0}
+body.t22 .tk,body.t22 .bb{border-radius:6px;border-color:#2a3350;background:rgba(11,18,34,.9)}
+body.t22 .mt{font-size:16px}body.t22 .h1 b{font-size:30px}body.t22 .pk{border-radius:6px;font-size:13px}
+body.t22 .sw span{background:#5fd4e6}
+</style><script>(function(){var h=document.documentElement,t=null;try{t=localStorage.getItem('tt2-theme')}catch(e){}if(t!=='editorial'){h.className+=' t3pre';try{var s=sessionStorage.getItem('t3snap');if(s&&s.indexOf('data:image/jpeg;base64,')===0){var e=document.createElement('style');e.textContent='html.t3pre{background:linear-gradient(rgba(6,9,20,.15),rgba(6,9,20,.15)) fixed,url('+s+') center/cover no-repeat fixed #060914!important}html.t3pre:not(.t3gl) body{background:transparent!important}';document.head.appendChild(e)}}catch(x){}}})()</script><script src="assets/t3d.js?v=844" defer></script></head><body class="t22"><div class="wrap"><header><div class="hd"><div class="logo">THE<b><span class="t3nm"><b>TEEP</b>3</span></b><u>2</u></div><nav class="tabs" id="tabs"></nav><div class="sp"></div><div class="pm"><span class="lg">Play money</span><span class="pmv" id="bal">100.00 EUR</span><button class="tb" id="reset" style="height:26px;font-size:10px">RESET</button></div></div></header><main><aside id="side"></aside><section id="main"></section></main><footer>18+ · play responsibly · figures from THETEEP data, not betting offers · <span id="upd"></span></footer></div><script>
+(function(){
+var D=document,S={},G={M:[]},SC={},T22=D.body.classList.contains('t22');
+var LBL={'1':'Home win','2':'Away win','X':'Draw','1X':'Home or draw','X2':'Away or draw','12':'No draw','O15':'Over +1.5','O25':'Over +2.5','O35':'Over +3.5','U35':'Under +3.5','GG':'Both teams score','NG':'Not both score'};
+function lab(c){return String(c).split('&').map(function(x){return LBL[x]||x}).join(' & ')}
+function pass(c,h,a){if(c==='1')return h>a;if(c==='2')return a>h;if(c==='X')return h===a;if(c==='1X')return h>=a;if(c==='X2')return a>=h;if(c==='12')return h!==a;
+ if(c==='O15')return h+a>=2;if(c==='O25')return h+a>=3;if(c==='O35')return h+a>=4;if(c==='U35')return h+a<=3;if(c==='GG')return h>0&&a>0;if(c==='NG')return !(h>0&&a>0);return null}
+function res(l){var s=SC[l.k];if(!s)return null;var ok=true;String(l.c).split('&').forEach(function(x){var r=pass(x,s[0],s[1]);if(r===false)ok=false});return ok?'W':'L'}
+function ld(){try{S=JSON.parse(localStorage.getItem('t2gen1023')||'{}')}catch(e){S={}}S.bal=S.bal==null?100:S.bal;S.tk=S.tk||[];S.ar=S.ar||[];S.n=S.n||5;S.cat=S.cat||'all';
+ S.mo=S.mo||1.20;S.to=S.to||3.00;S.mc=S.mc||70;S.per=S.per||1;S.ser=S.ser||0;S.tab=S.tab||'gen'}
+function sv(){try{localStorage.setItem('t2gen1023',JSON.stringify(S))}catch(e){}}
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function now(){return new Date()}
+function ko(m){return new Date(m.ko)}
+function hm(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function dm(d){return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lk(x,h,a){return 'https://www.google.com/search?btnI=1&q='+encodeURIComponent(x+' '+h+' '+a)}
+var CATS=[['all','All','#5fd4e6'],['home','Home win','#f87171'],['dc','Double chance','#93c5fd'],['goals','Goals','#fdba74'],['bb','Builders','#d8b4fe'],['star','TheStar','#f5c84c'],['green','Strength','#4ade80']];
+function inCat(l){var c=l.c,k=S.cat;if(k==='all')return true;if(k==='home')return c==='1';if(k==='dc')return c==='1X'||c==='X2';
+ if(k==='goals')return /^(O15|O25|GG|NG)$/.test(c);if(k==='bb')return c.indexOf('&')>0;if(k==='star')return l.s==='TheStar';if(k==='green')return !!l.g;return true}
+function pool(days){var t0=now().getTime()+10*60000,t1=now().getTime()+days*86400000;return G.M.filter(function(m){var t=ko(m).getTime();return t>t0&&t<=t1})}
+function legsOf(m,o){return m.L.filter(function(l){return inCat(l)&&l.p*100>=S.mc&&l.o>=S.mo&&(!o||o(l))})}
+function mk(m,l){return {k:m.k,h:m.h,a:m.a,ko:m.ko,lig:m.lig,c:l.c,o:l.o,e:l.e,p:l.p,g:l.g||0,s:l.s||''}}
+function cands(days){var out=[];pool(days).forEach(function(m){var L=legsOf(m);if(L.length)out.push(mk(m,L[0]))});
+ out.sort(function(a,b){return (b.g-a.g)||((b.s==='TheStar')-(a.s==='TheStar'))||(b.p-a.p)});return out}
+function prod(L,f){return L.reduce(function(x,l){return x*l[f]},1)}
+function gen(){var C=cands(S.per),n=S.n;if(C.length<2){msg('Not enough matches pass the rules in this period - try a longer period or a lower chance.');return}
+ var pick=C.slice(0,n);var rest=C.slice(n);var guard=0;
+ while(prod(pick,'o')<S.to&&rest.length&&guard++<60){var lo=0;pick.forEach(function(l,i){if(l.o<pick[lo].o)lo=i});var j=-1;
+  for(var i=0;i<rest.length;i++){if(rest[i].o>pick[lo].o){j=i;break}}if(j<0)break;var t=pick[lo];pick[lo]=rest[j];rest.splice(j,1);rest.push(t)}
+ pick.sort(function(a,b){return ko(a)-ko(b)});S.ser++;
+ var tk={id:'T2-'+('000'+S.ser).slice(-4),made:dm(now())+' '+hm(now()),L:pick,stake:null,kind:'GEN'};S.tk.unshift(tk);S.tab='gen';sv();draw();
+ if(prod(pick,'o')<S.to)msg('The ticket reaches '+f2(prod(pick,'o'))+' - the target '+f2(S.to)+' needs more matches or a lower chance.')}
+function swap(id,i){var tk=find(id);if(!tk)return;var have={};tk.L.forEach(function(l){have[l.k]=1});var cur=tk.L[i];
+ var C=cands(7).filter(function(l){return !have[l.k]&&new Date(l.ko)>now()});if(!C.length){msg('No other match fits this leg now.');return}
+ C.sort(function(a,b){return Math.abs(a.o-cur.o)-Math.abs(b.o-cur.o)});tk.L[i]=C[0];sv();draw()}
+function find(id){return S.tk.filter(function(t){return t.id===id})[0]||S.ar.filter(function(t){return t.id===id})[0]}
+function state(tk){var r=tk.L.map(res);if(r.indexOf('L')>=0)return 'LOST';if(r.every(function(x){return x==='W'}))return 'WON';return 'PENDING'}
+function settle(){var ch=false;S.tk.concat(S.ar).forEach(function(tk){var s=state(tk);if(tk.stake&&!tk.paid&&s!=='PENDING'){tk.paid=s;if(s==='WON')S.bal+=tk.stake*prod(tk.L,'o');ch=true}});
+ var keep=[];S.tk.forEach(function(tk){var last=Math.max.apply(null,tk.L.map(function(l){return ko(l).getTime()}));if(state(tk)!=='PENDING'&&now().getTime()-last>6*3600000){S.ar.unshift(tk);ch=true}else keep.push(tk)});S.tk=keep;if(ch)sv()}
+function txt(tk,disc){var o=prod(tk.L,'o'),w=prod(tk.L,'p');var s=(disc?'**':'')+'THETEEP3 '+tk.id+(disc?'**':'')+' · odds '+f2(o)+' · chance '+(w*100).toFixed(1)+'%\n';
+ tk.L.forEach(function(l){var d=new Date(l.ko);s+=dm(d)+' '+hm(d)+'  '+l.h+' - '+l.a+'  |  '+lab(l.c)+' @'+f2(l.o)+(l.g?' (Strength)':'')+'\n'});return s}
+function copy(s){if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){msg('Copied.')},function(){});}
+function msg(s){var e=D.getElementById('msg');if(e){e.textContent=s;e.style.display=s?'block':'none'}}
+function legRow(tk,l,i,arch){var d=new Date(l.ko),r=res(l),cls='pk'+(l.g?' g':'')+(r==='W'?' w':r==='L'?' l':'');
+ return '<div class="lgr"><div class="tm">'+dm(d)+'<br>'+hm(d)+'</div><div style="min-width:0"><div class="mt">'+esc(l.h)+' – '+esc(l.a)+'</div><div class="lg lgl">'+esc(l.lig)+(l.s?' · '+esc(l.s):'')+'</div></div>'
+ +'<span class="'+cls+'">'+esc(lab(l.c))+(l.g?' · Strength':'')+'</span><span class="o">'+f2(l.o)+(l.e?'<i>EST</i>':'')+'</span><span class="c">'+Math.round(l.p*100)+'%</span>'
+ +'<div class="acts"><a class="ib" target="_blank" rel="noopener" href="'+lk('flashscore',l.h,l.a)+'" title="Flashscore">FS</a><a class="ib" target="_blank" rel="noopener" href="'+lk('sofascore',l.h,l.a)+'" title="SofaScore">SS</a>'
+ +(arch||d<now()?'':'<button class="ib" data-sw="'+tk.id+'|'+i+'" title="Swap match"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"/></svg></button>')+'</div></div>'}
+function card(tk,arch){var o=prod(tk.L,'o'),w=prod(tk.L,'p'),s=state(tk),sug=Math.max(1,Math.round(S.bal*0.05*100)/100);
+ var h='<article class="tk"><div class="th"><span class="ser">#'+tk.id+'</span><span class="mk">'+tk.made+' · '+tk.L.length+' legs'+(tk.kind!=='GEN'?' · '+tk.kind:'')+'</span><span class="st '+s+'">'+s+'</span><div class="sp"></div>'
+ +'<div><span class="lg">Odds </span><span class="big od">'+f2(o)+'</span></div><div><span class="lg">WR </span><span class="big wr">'+(w*100).toFixed(1)+'%</span></div></div>';
+ tk.L.forEach(function(l,i){h+=legRow(tk,l,i,arch)});
+ h+='<div class="tf"><span class="lg">Stake</span>'+(tk.stake?'<b>'+f2(tk.stake)+' EUR</b>'+(tk.paid?' <span class="note">'+(tk.paid==='WON'?'paid '+f2(tk.stake*o)+' EUR':'lost')+'</span>':''):
+ (arch?'<span class="note">not played</span>':'<input class="stk" id="st_'+tk.id+'" value="'+f2(sug)+'"><button class="tb ok" data-ok="'+tk.id+'">OK</button>'))
+ +'<div class="sp"></div><button class="tb" data-cp="'+tk.id+'">COPY</button>'+(arch?'':'<button class="tb" data-sv="'+tk.id+'">SAVE</button>')+'<button class="tb" data-dc="'+tk.id+'">DISCORD</button><button class="tb del" data-del="'+tk.id+'">DELETE</button></div></article>';return h}
+function side(){var C=cands(S.per),P=pool(S.per);var h='<div class="col"><span class="lg">Design</span><div class="sw">'+(T22?'<a href="generator.html">THETEEP3</a><span>TEEP32</span>':'<span>THETEEP3</span><a href="generator22.html">TEEP32</a>')+'</div></div>'
+ +'<div class="ttl">Build a ticket</div><div class="col"><span class="lg">Category</span><div class="chips">';
+ CATS.forEach(function(c){h+='<button class="chip'+(S.cat===c[0]?' on':'')+'" style="--c:'+c[2]+'" data-cat="'+c[0]+'">'+c[1]+'</button>'});
+ h+='</div></div><div class="row"><span class="lg">Matches per ticket</span><div class="row"><button class="ib" data-n="-1">−</button><span class="num">'+S.n+'</span><button class="ib" data-n="1">+</button></div></div>'
+ +'<label class="col"><span class="lg">Min odds per match</span><input class="in" id="mo" value="'+f2(S.mo)+'"></label>'
+ +'<label class="col"><span class="lg">Target total odds</span><input class="in g" id="to" value="'+f2(S.to)+'"></label>'
+ +'<label class="col"><span class="lg">Min chance per match · <b id="mcv">'+S.mc+'%</b></span><input type="range" id="mc" min="50" max="95" value="'+S.mc+'"></label>'
+ +'<div class="col"><span class="lg">Period (days)</span><div class="per">';for(var i=1;i<=7;i++)h+='<button class="chip'+(S.per===i?' on':'')+'" data-per="'+i+'">'+i+'</button>';
+ h+='</div><span class="fit">'+P.length+' matches in the period · '+C.length+' pass the rules</span></div><button class="go" data-go="1">GENERATE TICKET</button>';return h}
+function vGen(){var h='<div class="h1"><b>'+(S.tk.length?'Your tickets':'Generate your first ticket')+'</b><span class="note"><span class="dot"></span>green = new Strength discovery · EST = estimated odds</span></div><div class="msg" id="msg" style="display:none"></div>';
+ if(!S.tk.length)h+='<div class="msg">Choose the category, the number of matches, the odds and the period on the left, then GENERATE. Every leg already passes THETEEP\'s ticket rules.</div>';
+ S.tk.forEach(function(tk){h+=card(tk,false)});return h}
+function tiers(m){var s=m.L.filter(function(l){return l.c.indexOf('&')<0}),c=m.L.filter(function(l){return l.c.indexOf('&')>0});
+ var A=s.slice().sort(function(a,b){return b.p-a.p})[0],Co=c.slice().sort(function(a,b){return b.p-a.p})[0],St=c.filter(function(l){return l.p>=.45}).sort(function(a,b){return b.o-a.o})[0];
+ if(St&&Co&&St.c===Co.c)St=c.filter(function(l){return l.p>=.45&&l.c!==Co.c}).sort(function(a,b){return b.o-a.o})[0];return [['Anchor','#b8f26a',A],['Core','#5fd4e6',Co],['Stretch','#d8b4fe',St]]}
+function vBB(){var P=pool(S.per).filter(function(m){return m.L.length>1});P.sort(function(a,b){return ko(a)-ko(b)});
+ var bt=S.tk.filter(function(t){return t.kind==='BB'})[0];var h='<div class="h1"><b>Bet Builder</b><span class="note">one press on a level adds that match to the Bet Builder ticket</span></div><div class="msg" id="msg" style="display:none"></div>';
+ if(bt)h+=card(bt,false);h+='<div class="bbg">';
+ P.slice(0,80).forEach(function(m){var d=ko(m);h+='<article class="bb"><div class="row"><span class="ttl">'+esc(m.h)+' – '+esc(m.a)+'</span><span class="lg">'+dm(d)+' '+hm(d)+'</span></div><div class="lg">'+esc(m.lig)+'</div><div class="tiers">';
+  tiers(m).forEach(function(t){h+=t[2]?'<button class="tier" style="--c:'+t[1]+'" data-bb="'+esc(m.k)+'|'+esc(t[2].c)+'"><span class="lg">'+t[0]+'</span><span>'+esc(lab(t[2].c))+'</span><span class="note">'+Math.round(t[2].p*100)+'%</span><b>'+f2(t[2].o)+'</b></button>':'<div class="tier" style="--c:'+t[1]+';opacity:.35"><span class="lg">'+t[0]+'</span><span>—</span></div>'});
+  h+='</div></article>'});return h+'</div>'+(P.length?'':'<div class="msg">No match with builder legs in this period.</div>')}
+function addBB(k,c){var m=G.M.filter(function(x){return x.k===k})[0];if(!m)return;var l=m.L.filter(function(x){return x.c===c})[0];if(!l)return;
+ var bt=S.tk.filter(function(t){return t.kind==='BB'})[0];if(!bt){S.ser++;bt={id:'T2-'+('000'+S.ser).slice(-4),made:dm(now())+' '+hm(now()),L:[],kind:'BB'};S.tk.unshift(bt)}
+ bt.L=bt.L.filter(function(x){return x.k!==k});bt.L.push(mk(m,l));bt.L.sort(function(a,b){return ko(a)-ko(b)});sv();draw()}
+function secret(kind){var P=pool(S.per>2?S.per:2),C=[];P.forEach(function(m){var L=m.L.filter(function(l){return l.c.indexOf('&')>0&&l.p>=.5&&(kind==='5TEEP'?l.o>=1.80:true)});
+ L.sort(function(a,b){return (b.p*b.o)-(a.p*a.o)});if(L.length)C.push(mk(m,L[0]))});C.sort(function(a,b){return b.p-a.p});
+ var nt=kind==='5TEEP'?5:2,per=kind==='5TEEP'?5:7,made=0;for(var t=0;t<nt;t++){var L=C.slice(t*per,(t+1)*per);if(L.length<per)break;L.sort(function(a,b){return ko(a)-ko(b)});S.ser++;
+  S.tk.unshift({id:'T2-'+('000'+S.ser).slice(-4),made:dm(now())+' '+hm(now()),L:L,kind:kind});made++}
+ sv();draw();msg(made?made+' '+kind+' ticket(s) made.':'Not enough builder matches for '+kind+' now.')}
+function vSec(){var h='<div class="h1"><b>SECRETTEEP · 5TEEP</b><span class="note">builders only, the most likely first, no match twice</span></div><div class="msg" id="msg" style="display:none"></div>'
+ +'<div class="row" style="justify-content:flex-start;gap:12px"><button class="go" style="padding:0 22px" data-sec="SECRETTEEP">SECRETTEEP · 2 × 7</button><button class="go" style="padding:0 22px;background:#d8b4fe" data-sec="5TEEP">5TEEP · 5 × 5</button></div>';
+ S.tk.filter(function(t){return t.kind==='SECRETTEEP'||t.kind==='5TEEP'}).forEach(function(tk){h+=card(tk,false)});return h}
+function vAr(){var w=0,l=0;S.ar.forEach(function(t){var s=state(t);if(s==='WON')w++;if(s==='LOST')l++});
+ var h='<div class="h1"><b>Archive</b><span class="note">'+S.ar.length+' tickets · '+w+' WON · '+l+' LOST</span></div><div class="msg" id="msg" style="display:none"></div>';
+ if(!S.ar.length)h+='<div class="msg">SAVE moves a ticket here; settled tickets come here by themselves 6 hours after their last match.</div>';
+ S.ar.forEach(function(tk){h+=card(tk,true)});return h}
+function draw(){settle();var tabs=[['gen','Generator'],['bb','Bet Builder'],['sec','SecretTeep'],['ar','Archive']];var th='';tabs.forEach(function(t){th+='<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'});
+ D.getElementById('tabs').innerHTML=th;D.getElementById('bal').textContent=f2(S.bal)+' EUR';D.getElementById('side').innerHTML=side();
+ D.getElementById('main').innerHTML=S.tab==='bb'?vBB():S.tab==='sec'?vSec():S.tab==='ar'?vAr():vGen()}
+D.addEventListener('click',function(e){var b=e.target.closest('button,[data-tab]');if(!b)return;var a;
+ if((a=b.getAttribute('data-tab'))){S.tab=a;sv();draw()}
+ else if((a=b.getAttribute('data-cat'))){S.cat=a;sv();draw()}
+ else if((a=b.getAttribute('data-n'))){S.n=Math.max(2,Math.min(12,S.n+(+a)));sv();draw()}
+ else if((a=b.getAttribute('data-per'))){S.per=+a;sv();draw()}
+ else if(b.getAttribute('data-go')){rd();gen()}
+ else if((a=b.getAttribute('data-sw'))){var p=a.split('|');swap(p[0],+p[1])}
+ else if((a=b.getAttribute('data-ok'))){var tk=find(a),v=parseFloat((D.getElementById('st_'+a)||{}).value);if(tk&&v>0){if(v>S.bal*0.1+1e-9){msg('The stake is at most 10% of the play money ('+f2(S.bal*0.1)+' EUR).');return}tk.stake=Math.round(v*100)/100;S.bal-=tk.stake;sv();draw()}}
+ else if((a=b.getAttribute('data-cp'))){copy(txt(find(a),false))}
+ else if((a=b.getAttribute('data-dc'))){copy(txt(find(a),true));msg('Copied for Discord - paste it in the channel.')}
+ else if((a=b.getAttribute('data-sv'))){var t=find(a);S.tk=S.tk.filter(function(x){return x.id!==a});S.ar.unshift(t);sv();draw()}
+ else if((a=b.getAttribute('data-del'))){S.tk=S.tk.filter(function(x){return x.id!==a});S.ar=S.ar.filter(function(x){return x.id!==a});sv();draw()}
+ else if((a=b.getAttribute('data-bb'))){var i=a.lastIndexOf('|');addBB(a.slice(0,i),a.slice(i+1))}
+ else if((a=b.getAttribute('data-sec'))){secret(a)}
+ else if(b.id==='reset'){if(confirmReset()){S.bal=100;sv();draw()}}});
+function confirmReset(){var e=D.getElementById('reset');if(e.getAttribute('data-c')){e.removeAttribute('data-c');e.textContent='RESET';return true}e.setAttribute('data-c','1');e.textContent='SURE?';setTimeout(function(){e.removeAttribute('data-c');e.textContent='RESET'},3000);return false}
+function rd(){var mo=parseFloat((D.getElementById('mo')||{}).value),to=parseFloat((D.getElementById('to')||{}).value);if(mo>=1.01)S.mo=mo;if(to>=1.01)S.to=to;sv()}
+D.addEventListener('change',function(e){if(e.target.id==='mo'||e.target.id==='to'){rd();draw()}});
+D.addEventListener('input',function(e){if(e.target.id==='mc'){S.mc=+e.target.value;var v=D.getElementById('mcv');if(v)v.textContent=S.mc+'%'}});
+D.addEventListener('change',function(e){if(e.target.id==='mc'){sv();draw()}});
+ld();draw();
+Promise.all([fetch('assets/gen.json?v='+Date.now()).then(function(r){return r.json()}).catch(function(){return {M:[]}}),
+ fetch('assets/sc.json?v='+Date.now()).then(function(r){return r.json()}).catch(function(){return {}})]).then(function(x){G=x[0]||{M:[]};SC=x[1]||{};
+ var u=D.getElementById('upd');if(u&&G.made)u.textContent='data '+G.made+' CET';draw()});
+})();
+</script><script>/* [29zz961] rings fill up in view; [29zz968] league-average tick; [29zz965] + a spark running around each ring, the figure counting up */(function(){var NS='http://www.w3.org/2000/svg',RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function tick(sv){if(sv.getAttribute('data-t968'))return;sv.setAttribute('data-t968','1');var C=sv.querySelectorAll('circle'),c=188.5,a=null,y=0;for(var i=0;i<C.length;i++){var s=(C[i].getAttribute('stroke')||'').toLowerCase(),da=(C[i].getAttribute('stroke-dasharray')||'').split(/[ ,]+/),L=parseFloat(da[0]),o=-parseFloat(C[i].getAttribute('stroke-dashoffset')||'0');if(isNaN(L))continue;if(s.indexOf('22c55e')>=0)a=o/c;else if(s.indexOf('ef4444')>=0)a=(o+L)/c;else if(s.indexOf('f5c84c')>=0)y=Math.max(y,(o+L)/c)}if(a===null)a=y;if(!(a>0.003&&a<0.997))return;var t=(-90+360*a)*Math.PI/180,w=parseFloat((C[0]&&C[0].getAttribute('stroke-width'))||'5'),r0=30-w/2-3,r1=30+w/2+3;function ln(col,sw){var l=document.createElementNS(NS,'line');l.setAttribute('x1',(38+r0*Math.cos(t)).toFixed(2));l.setAttribute('y1',(38+r0*Math.sin(t)).toFixed(2));l.setAttribute('x2',(38+r1*Math.cos(t)).toFixed(2));l.setAttribute('y2',(38+r1*Math.sin(t)).toFixed(2));l.setAttribute('stroke',col);l.setAttribute('stroke-width',sw);l.setAttribute('stroke-linecap','round');l.setAttribute('class','t3t968');sv.appendChild(l)}ln('#070D18',Math.max(3.5,w*0.55));ln('#F3F6FA',Math.max(2,w*0.3))}function viu(el){el.classList.add('t3in961');var SS=el.querySelectorAll('svg');for(var q=0;q<SS.length;q++)tick(SS[q]);if(RM||!el.classList.contains('adn')||el.getAttribute('data-k965'))return;el.setAttribute('data-k965','1');var S=el.querySelectorAll('svg');for(var i=0;i<S.length;i++){var sv=S[i],tr=sv.querySelector('circle');if(!tr)continue;var c=document.createElementNS(NS,'circle');c.setAttribute('cx','38');c.setAttribute('cy','38');c.setAttribute('r','30');c.setAttribute('class','t3k965');c.setAttribute('stroke-width',tr.getAttribute('stroke-width')||'5');c.setAttribute('stroke-dasharray','7 181.5');c.setAttribute('transform','rotate(-90 38 38)');c.setAttribute('style','animation:t3k965 '+(3.2+(i%3)*.5)+'s linear '+(-(i*.83)%3)+'s infinite paused');sv.appendChild(c);var t=sv.querySelector('text');if(t){var m=/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/.exec(t.textContent);if(m){(function(t,m){var v=parseFloat(m[2]),d=(m[2].split('.')[1]||'').length,t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1100);p=1-Math.pow(1-p,3);t.textContent=m[1]+(v*p).toFixed(d)+m[3];if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})(t,m)}}}}function go(){var E=document.querySelectorAll('.adn,.adx');if(!('IntersectionObserver' in window)){for(var i=0;i<E.length;i++)viu(E[i]);return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){viu(e.target);o.unobserve(e.target)}})},{threshold:.3});for(var j=0;j<E.length;j++)o.observe(E[j]);var A=document.querySelectorAll('.adn');if(!window.__t3o970)window.__t3o970=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('t3v970',e.isIntersecting)})},{rootMargin:'60px'});for(var k=0;k<A.length;k++)window.__t3o970.observe(A[k])}if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();window.addEventListener('load',function(){setTimeout(go,800)})})();</script></body></html>
