@@ -406,3 +406,6 @@ svg circle.t3k965{fill:none;stroke:#fff;stroke-opacity:.9;stroke-linecap:round;p
    that are on screen (paused when scrolled away), never on the tiny ones */
 .t3v970 svg circle.t3k965{animation-play-state:running!important}
 @media(prefers-reduced-motion:reduce){svg circle.t3k965{display:none}}
+/* [29zz1028] her 02-Dec 13:39: the team names small UNDER their rings, both teams centred */
+.adnw961{justify-content:center}.adnw961 .adnr{display:flex!important;flex-direction:column-reverse;align-items:center;gap:2px}
+.adnw961 .an{text-align:center;font-size:11px;min-width:0;max-width:220px}
