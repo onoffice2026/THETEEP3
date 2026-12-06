@@ -1,6 +1,6 @@
 {
- "name": "THETEEP3",
- "short_name": "THETEEP3",
+ "name": "teepeeteep.com",
+ "short_name": "teepeeteep.com",
  "description": "Data-driven football analyser",
  "start_url": "./en/index.html",
  "scope": "./",
