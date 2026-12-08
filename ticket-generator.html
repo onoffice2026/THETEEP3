@@ -94,7 +94,7 @@ h1 b{font-weight:500}
 .step{display:flex;align-items:center;gap:14px}
 .sb{width:44px;height:44px;border-radius:12px;border:1px solid var(--bd);background:transparent;font-size:20px;font-weight:200}
 .sb:hover{border-color:var(--v2)}.big{font-size:44px;font-weight:200;min-width:62px;text-align:center}
-.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}.dots i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.08)}.dots i.on{background:var(--v)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}.dots i{width:10px;height:5px;border-radius:3px;background:rgba(255,255,255,.08)}.dots i.on{background:var(--v)}
 .gauge{position:relative;height:118px}.gauge svg{position:absolute;inset:0;width:100%;height:100%}
 .gv{position:absolute;left:0;right:0;bottom:6px;text-align:center}.gv b{font-size:30px;font-weight:300}.gv small{display:block;color:var(--mut);font-size:12px}
 input[type=range]{width:100%;accent-color:var(--v);height:30px}
@@ -153,7 +153,7 @@ body{padding-bottom:76px}}
     <div class="box">
       <div class="bh"><h2>Matches on the ticket</h2><small id="fit">-</small></div>
       <div class="step"><button class="sb" id="mn" aria-label="Fewer matches">−</button><span class="big n" id="nv">6</span><button class="sb" id="mx" aria-label="More matches">+</button></div>
-      <div class="dots" id="dots"></div>
+      <div class="dots" id="dots"></div><input type="range" id="nr" min="2" max="25" value="6" aria-label="Matches on the ticket">
     </div>
     <div class="box">
       <div class="bh"><h2>Target odds</h2><small>the ticket aims here</small></div>
@@ -282,7 +282,7 @@ function drawLadder(){
   const R=[["any","Any","all"],["O15","1.5","over"],["O25","2.5","over"],["GG","GG","both score"]];
   $("ladder").innerHTML=R.map((r,i)=>`<button class="rung${S.line===r[0]?" on":""}" data-line="${r[0]}" style="height:${46+i*18}%"><b class="n">${r[1]}</b>${r[2]}</button>`).join("");
 }
-function drawN(){$("nv").textContent=S.n;$("dots").innerHTML=Array.from({length:12},(_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")}
+function drawN(){$("nv").textContent=S.n;$("nr").value=S.n;$("dots").innerHTML=Array.from({length:25},(_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")}
 function drawT(){$("tg").value=S.t;$("tv").textContent=tOdds(S.t).toFixed(2);$("garc").setAttribute("stroke-dasharray",S.t+" 100");
   $("pres").innerHTML=[2,5,10,25,100,1000].map(v=>`<button class="chip" style="--c:#a78bfa" data-pre="${v}">${v}</button>`).join("")}
 function drawP(){$("pc").value=S.pc;$("po").value=S.po;$("pcv").textContent=S.pc+"%";$("pov").textContent=(S.po/100).toFixed(2)}
@@ -362,7 +362,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(d.rm){T.splice(+d.rm,1);draw()}
   else if(d.del){SV.splice(+d.del,1);keep();drawSaved()}
 });
-$("mn").onclick=()=>{S.n=Math.max(2,S.n-1);all()};$("mx").onclick=()=>{S.n=Math.min(12,S.n+1);all()};
+$("mn").onclick=()=>{S.n=Math.max(2,S.n-1);all()};$("mx").onclick=()=>{S.n=Math.min(25,S.n+1);all()};$("nr").oninput=e=>{S.n=+e.target.value;drawN();fitInfo();keep()};
 $("tg").oninput=e=>{S.t=+e.target.value;drawT();keep()};$("pc").oninput=e=>{S.pc=+e.target.value;drawP();fitInfo();keep()};$("po").oninput=e=>{S.po=+e.target.value;drawP();fitInfo();keep()};
 const goT=()=>{if(innerWidth<=980)document.querySelector(".tk").scrollIntoView({behavior:"smooth",block:"start"})};
 $("gen").onclick=()=>{build(false);goT()};function dc5(){const now=Date.now(),C=[];M.forEach(m=>{if(kd(m).getTime()<=now-6e5)return;(m.L||[]).forEach((l,i)=>{if(l.dc&&l.o>1.01&&l.p>0&&l.p<1)C.push({m,i,r:-Math.log(l.p)/Math.log(l.o)})})});C.sort((a,b)=>a.r-b.r);const P=[],u=new Set();let t=1;for(const c of C){if(t>=5)break;if(u.has(c.m.k))continue;u.add(c.m.k);P.push({m:c.m,L:c.m.L,i:c.i});t*=c.m.L[c.i].o}if(!P.length){$("msg").textContent="No DOUBLE CHECKED picks in the next 7 days yet.";return}$("msg").textContent=t<5?"Only "+P.length+" DOUBLE CHECKED picks for now - total odds "+t.toFixed(2)+".":"";T=P.sort((a,b)=>kd(a.m)-kd(b.m));ser="TPT-DC"+Math.random().toString(36).slice(2,5).toUpperCase();draw()}$("dc5").onclick=()=>{dc5();goT()};
