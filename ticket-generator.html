@@ -175,7 +175,7 @@ body{padding-bottom:76px}}
       <div class="bh"><h2>Days</h2><small>matches from the days you light up</small></div>
       <div class="days" id="days"></div>
     </div>
-    <div class="go"><button class="gen" id="gen">Generate ticket</button><button class="alt" id="shuf" title="Another ticket with the same settings">Shuffle</button></div>
+    <div class="go"><button class="gen" id="gen">Generate ticket</button><button class="alt dc5" id="dc5" title="Only DOUBLE CHECKED picks, total odds 5 or more">Double checked · 5</button><button class="alt" id="shuf" title="Another ticket with the same settings">Shuffle</button></div>
     <p class="msg" id="msg" role="status"></p>
   </section>
 
@@ -365,7 +365,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("mn").onclick=()=>{S.n=Math.max(2,S.n-1);all()};$("mx").onclick=()=>{S.n=Math.min(12,S.n+1);all()};
 $("tg").oninput=e=>{S.t=+e.target.value;drawT();keep()};$("pc").oninput=e=>{S.pc=+e.target.value;drawP();fitInfo();keep()};$("po").oninput=e=>{S.po=+e.target.value;drawP();fitInfo();keep()};
 const goT=()=>{if(innerWidth<=980)document.querySelector(".tk").scrollIntoView({behavior:"smooth",block:"start"})};
-$("gen").onclick=()=>{build(false);goT()};
+$("gen").onclick=()=>{build(false);goT()};function dc5(){const now=Date.now(),C=[];M.forEach(m=>{if(kd(m).getTime()<=now-6e5)return;(m.L||[]).forEach((l,i)=>{if(l.dc&&l.o>1.01&&l.p>0&&l.p<1)C.push({m,i,r:-Math.log(l.p)/Math.log(l.o)})})});C.sort((a,b)=>a.r-b.r);const P=[],u=new Set();let t=1;for(const c of C){if(t>=5)break;if(u.has(c.m.k))continue;u.add(c.m.k);P.push({m:c.m,L:c.m.L,i:c.i});t*=c.m.L[c.i].o}if(!P.length){$("msg").textContent="No DOUBLE CHECKED picks in the next 7 days yet.";return}$("msg").textContent=t<5?"Only "+P.length+" DOUBLE CHECKED picks for now - total odds "+t.toFixed(2)+".":"";T=P.sort((a,b)=>kd(a.m)-kd(b.m));ser="TPT-DC"+Math.random().toString(36).slice(2,5).toUpperCase();draw()}$("dc5").onclick=()=>{dc5();goT()};
 $("q").oninput=drawRes;$("lq").oninput=drawLg;$("lall").onclick=()=>{S.lg.clear();all()};
 $("mbg").onclick=()=>document.querySelector(".tk").scrollIntoView({behavior:"smooth",block:"start"});$("shuf").onclick=()=>{build(true);goT()};
 $("clr").onclick=()=>{T=[];draw()};
