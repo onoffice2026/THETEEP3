@@ -227,10 +227,10 @@ body{padding-bottom:76px}}
 .saved{max-width:1240px;margin:-30px auto 0;padding:0 max(4vw,16px) 80px}
 .saved h2{font-weight:300;font-size:26px;margin:0 0 14px}
 .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.sc{border:1px solid var(--bd2);border-radius:16px;padding:14px 16px;background:var(--pan)}
+.sc{border:1px solid var(--bd2);border-radius:16px;padding:14px 16px;background:var(--pan);position:relative}.sc.op{grid-column:span 2}.sc .si{position:absolute;top:10px;right:10px;display:flex;gap:6px}.sc .si .ib{margin:0;width:30px;height:30px;padding:0;display:grid;place-items:center;border:1px solid var(--bd);border-radius:9px;background:rgba(139,92,246,.08);color:var(--v3);cursor:pointer}.sc .si .ib:hover{background:rgba(139,92,246,.2)}.sc .si .ib.on{background:rgba(139,92,246,.3);border-color:var(--v2)}.sc .si .ib.ok{color:var(--ok);border-color:var(--ok)}.sc .r{padding-right:76px}.sc li.w{color:var(--ok)}.sc li.l{color:var(--bad)}.sc li.more{color:var(--mut)}.stt{display:inline-block;margin-left:6px;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--bd2);color:var(--mut)}.stt.won{color:var(--ok);border-color:var(--ok)}.stt.lost{color:var(--bad);border-color:var(--bad)}.stt.part{color:var(--gold);border-color:var(--gold)}.xl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.xl li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--bd2);border-radius:10px;font-size:12.5px;color:#c9cee3;white-space:normal}.xl li.w{border-color:rgba(110,231,183,.45)}.xl li.l{border-color:rgba(252,165,165,.5)}.xl .xt{color:var(--mut);font-size:11.5px}.xl .xm small{display:block;color:var(--v3);font-size:11.5px}.xl .xr{text-align:right;color:var(--mut);font-size:12px;white-space:nowrap}.xl .xr b{color:var(--ink);font-weight:500;font-size:13px;margin-right:6px}.xl li.w .xr{color:var(--ok)}.xl li.l .xr{color:var(--bad)}.xo{font-size:12px;color:var(--mut);margin:8px 0 0}@media(max-width:600px){.sc.op{grid-column:auto}}
 .sc .r{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}.sc b{font-size:22px;font-weight:300}
 .sc ul{margin:8px 0 0;padding:0;list-style:none;font-size:12.5px;color:#c9cee3}.sc li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc button{margin-top:10px;background:none;border:0;color:var(--bad);font-size:12px;padding:6px 0}
+.sc button.dl{margin-top:10px;background:none;border:0;color:var(--bad);font-size:12px;padding:6px 0}
 footer{border-top:1px solid var(--bd2);padding:22px max(4vw,16px);color:var(--mut);font-size:12.5px;text-align:center}
 </style>
 <section class="saved"><h2>Saved tickets</h2><div class="sl" id="sl"></div></section>
@@ -264,6 +264,7 @@ function demoPool(){
     return{k:"d"+i,h:f[1],a:f[2],lig:f[0],ko:d.toISOString(),L}});
 }
 function load(){
+  fetch("assets/sc.json?v="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{SC=j||{};drawSaved()}).catch(()=>{});
   const live=!/claude|localhost|127\.0\.0\.1|usercontent/.test(location.hostname);
   return fetch("assets/tg.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{M=(j&&j.M)||[];if(!M.length)throw 0})
   .catch(()=>{if(live){M=[];$("kick").textContent="The match pool is being refreshed - come back in a few minutes"}else{M=demoPool();demo=true}});
@@ -327,7 +328,23 @@ function draw(){
 function ring(p){const v=Math.round(p*1000)/10;$("rc").setAttribute("stroke-dasharray",Math.max(0,Math.min(100,v))+" 100");$("rt").textContent=(v<10?v.toFixed(1):Math.round(v))+"%"}
 function txt(){return T.map(x=>{const l=x.L[x.i],d=kd(x.m);return`${d.toLocaleDateString("en-GB",{day:"2-digit",month:"short"})} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}  ${x.m.h} - ${x.m.a}  ${lab(l.c)} @${l.o.toFixed(2)}`}).join("\n")+`\nTotal odds ${$("to").textContent} · teepeeteep.com`}
 let SV=[];try{SV=JSON.parse(localStorage.getItem("tpt_tg_saved")||"[]")}catch(e){}
-function drawSaved(){$("sl").innerHTML=SV.length?SV.map((s,i)=>`<div class="sc"><div class="r"><span class="n">${esc(s.ser)}</span><span>${esc(s.made)}</span></div><b class="n">${esc(s.tot)}</b> <small style="color:var(--mut)">${s.n} picks · ${esc(s.ch)}</small><ul>${s.legs.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><button data-del="${i}">Delete</button></div>`).join(""):'<p style="color:var(--mut);margin:0">No saved ticket yet. Tickets stay in this browser only.</p>'}
+let SC={};const EXP=new Set();
+function pass(c,h,a){if(c==="1")return h>a;if(c==="2")return a>h;if(c==="X")return h===a;if(c==="1X")return h>=a;if(c==="X2")return a>=h;if(c==="12")return h!==a;
+ if(c==="O15")return h+a>=2;if(c==="O25")return h+a>=3;if(c==="O35")return h+a>=4;if(c==="U25")return h+a<=2;if(c==="U35")return h+a<=3;if(c==="GG")return h>0&&a>0;if(c==="NG")return !(h>0&&a>0);return null}
+function legRes(l){const s=SC[l.k];if(!s)return null;let ok=true,un=false;String(l.c).split("&").forEach(x=>{const r=pass(x,s[0],s[1]);if(r===false)ok=false;if(r===null)un=true});return{r:ok?(un?null:"W"):"L",s:s[0]+"-"+s[1]}}
+function hm(ko){const d=new Date(ko);return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short"})+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function svTxt(s){return(s.L?s.L.map(l=>`${hm(l.ko)}  ${l.h} - ${l.a}  ${lab(l.c)} @${(+l.o).toFixed(2)}`):s.legs).join("\n")+`\nTotal odds ${s.tot} · ${s.ser} · teepeeteep.com`}
+const ICP='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const IEX='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+function drawSaved(){$("sl").innerHTML=SV.length?SV.map((s,i)=>{const op=EXP.has(s.ser+"|"+s.made);let st="",cl="";
+ if(s.L){const R=s.L.map(legRes),nL=R.filter(x=>x&&x.r==="L").length,nW=R.filter(x=>x&&x.r==="W").length;
+  if(nL){st="LOST";cl="lost"}else if(nW===s.L.length){st="WON";cl="won"}else if(nW){st=nW+" of "+s.L.length+" won";cl="part"}
+  var body=op?`<ol class="xl">${s.L.map((l,j)=>{const r=R[j];return`<li class="${r?(r.r==="W"?"w":r.r==="L"?"l":""):""}"><span class="xt">${esc(hm(l.ko))}</span><span class="xm">${esc(l.h)} – ${esc(l.a)}<small>${esc(lab(l.c))} @${(+l.o).toFixed(2)}</small></span><span class="xr">${r?(r.r?`<b>${esc(r.s)}</b>${r.r==="W"?"✓":"✗"}`:`<b>${esc(r.s)}</b>`):"pending"}</span></li>`}).join("")}</ol>`
+   :`<ul>${s.L.slice(0,3).map((l,j)=>{const r=R[j];return`<li class="${r&&r.r==="L"?"l":r&&r.r==="W"?"w":""}">${esc(l.h)} – ${esc(l.a)} · ${esc(lab(l.c))} @${(+l.o).toFixed(2)}</li>`}).join("")}${s.L.length>3?`<li class="more">+ ${s.L.length-3} more</li>`:""}</ul>`}
+ else{var body=`<ul>${(op?s.legs:s.legs.slice(0,3)).map(l=>`<li>${esc(l)}</li>`).join("")}${!op&&s.legs.length>3?`<li class="more">+ ${s.legs.length-3} more</li>`:""}</ul>${op?'<p class="xo">Saved before results were kept - no settlement for this ticket.</p>':""}`}
+ return`<div class="sc${op?" op":""}"><div class="si"><button class="ib" data-cpy="${i}" title="Copy this ticket" aria-label="Copy this ticket">${ICP}</button><button class="ib${op?" on":""}" data-exp="${i}" title="${op?"Close":"Show the whole ticket"}" aria-label="${op?"Close":"Show the whole ticket"}">${IEX}</button></div>
+ <div class="r"><span class="n">${esc(s.ser)}</span><span>${esc(s.made)}</span></div><b class="n">${esc(s.tot)}</b> <small style="color:var(--mut)">${s.n} picks · ${esc(s.ch)}</small>${st?` <span class="stt ${cl}">${st}</span>`:""}${body}<button class="dl" data-del="${i}">Delete</button></div>`}).join(""):'<p style="color:var(--mut);margin:0">No saved ticket yet. Tickets stay in this browser only.</p>'}
+function drawSaved_old(){$("sl").innerHTML=SV.length?SV.map((s,i)=>`<div class="sc"><div class="r"><span class="n">${esc(s.ser)}</span><span>${esc(s.made)}</span></div><b class="n">${esc(s.tot)}</b> <small style="color:var(--mut)">${s.n} picks · ${esc(s.ch)}</small><ul>${s.legs.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><button data-del="${i}">Delete</button></div>`).join(""):'<p style="color:var(--mut);margin:0">No saved ticket yet. Tickets stay in this browser only.</p>'}
 function keep(){try{localStorage.setItem("tpt_tg_s",JSON.stringify({line:S.line,n:S.n,t:S.t,pc:S.pc,po:S.po}));localStorage.setItem("tpt_tg_c",JSON.stringify([...S.cats]));localStorage.setItem("tpt_tg_saved",JSON.stringify(SV))}catch(e){}}
 function drawLg(){
   const C={};M.forEach(m=>{if(m.lig)C[m.lig]=(C[m.lig]||0)+1});const q=fold($("lq").value);
@@ -361,6 +378,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(d.sw){const x=T[+d.sw];x.i=(x.i+1)%x.L.length;draw()}
   else if(d.rm){T.splice(+d.rm,1);draw()}
   else if(d.del){SV.splice(+d.del,1);keep();drawSaved()}
+  else if(d.cpy){const s=SV[+d.cpy];if(s)navigator.clipboard.writeText(svTxt(s)).then(()=>{b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)}).catch(()=>{$("msg").textContent="Copy was blocked here - select the ticket text instead."})}
+  else if(d.exp){const s=SV[+d.exp];if(s){const k=s.ser+"|"+s.made;EXP.has(k)?EXP.delete(k):EXP.add(k);drawSaved()}}
 });
 $("mn").onclick=()=>{S.n=Math.max(2,S.n-1);all()};$("mx").onclick=()=>{S.n=Math.min(25,S.n+1);all()};$("nr").oninput=e=>{S.n=+e.target.value;drawN();fitInfo();keep()};
 $("tg").oninput=e=>{S.t=+e.target.value;drawT();keep()};$("pc").oninput=e=>{S.pc=+e.target.value;drawP();fitInfo();keep()};$("po").oninput=e=>{S.po=+e.target.value;drawP();fitInfo();keep()};
@@ -370,7 +389,7 @@ $("q").oninput=drawRes;$("lq").oninput=drawLg;$("lall").onclick=()=>{S.lg.clear(
 $("mbg").onclick=()=>document.querySelector(".tk").scrollIntoView({behavior:"smooth",block:"start"});$("shuf").onclick=()=>{build(true);goT()};
 $("clr").onclick=()=>{T=[];draw()};
 $("copy").onclick=()=>{if(!T.length)return;navigator.clipboard.writeText(txt()).then(()=>{$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy",1400)}).catch(()=>{$("msg").textContent="Copy was blocked here - select the ticket text instead."})};
-$("save").onclick=()=>{if(!T.length)return;SV.unshift({ser,made:new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}),tot:$("to").textContent,n:T.length,ch:$("rt").textContent+" chance",legs:T.map(x=>`${x.m.h} – ${x.m.a} · ${lab(x.L[x.i].c)} @${x.L[x.i].o.toFixed(2)}`)});SV=SV.slice(0,24);keep();drawSaved();$("save").textContent="Saved";setTimeout(()=>$("save").textContent="Save",1400)};
+$("save").onclick=()=>{if(!T.length)return;SV.unshift({ser,made:new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}),tot:$("to").textContent,n:T.length,ch:$("rt").textContent+" chance",L:T.map(x=>({k:x.m.k,h:x.m.h,a:x.m.a,ko:x.m.ko,c:x.L[x.i].c,o:x.L[x.i].o})),legs:T.map(x=>`${x.m.h} – ${x.m.a} · ${lab(x.L[x.i].c)} @${x.L[x.i].o.toFixed(2)}`)});SV=SV.slice(0,24);keep();drawSaved();$("save").textContent="Saved";setTimeout(()=>$("save").textContent="Save",1400)};
 load().then(()=>{stats();all();drawSaved();build(false)});
 }
 </script>
