@@ -262,7 +262,7 @@ function demoPool(){
     return{k:"d"+i,h:f[1],a:f[2],lig:f[0],ko:d.toISOString(),L}});
 }
 function load(){
-  fetch("assets/sc.json?v="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{SC=j||{};drawSaved()}).catch(()=>{});
+  fetch("assets/sc.json?v="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{SC=j||{};SCI=null;drawSaved()}).catch(()=>{});
   const live=!/claude|localhost|127\.0\.0\.1|usercontent/.test(location.hostname);
   return fetch("assets/tg.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{M=(j&&j.M)||[];if(!M.length)throw 0})
   .catch(()=>{if(live){M=[];$("kick").textContent="The match pool is being refreshed - come back in a few minutes"}else{M=demoPool();demo=true}});
@@ -329,7 +329,7 @@ let SV=[];try{SV=JSON.parse(localStorage.getItem("tpt_tg_saved")||"[]")}catch(e)
 let SC={};const EXP=new Set();
 function pass(c,h,a){if(c==="1")return h>a;if(c==="2")return a>h;if(c==="X")return h===a;if(c==="1X")return h>=a;if(c==="X2")return a>=h;if(c==="12")return h!==a;
  if(c==="O15")return h+a>=2;if(c==="O25")return h+a>=3;if(c==="O35")return h+a>=4;if(c==="U25")return h+a<=2;if(c==="U35")return h+a<=3;if(c==="GG")return h>0&&a>0;if(c==="NG")return !(h>0&&a>0);return null}
-function legRes(l){const s=SC[l.k];if(!s)return null;let ok=true,un=false;String(l.c).split("&").forEach(x=>{const r=pass(x,s[0],s[1]);if(r===false)ok=false;if(r===null)un=true});return{r:ok?(un?null:"W"):"L",s:s[0]+"-"+s[1]}}
+let SCI=null;function scFb(l){try{const nk=x=>fold(x).replace(/[^a-z0-9]/g,"");if(!SCI){SCI={};for(const k in SC){const q=k.split("|");const t=nk(q[1])+"|"+nk(q[2]);(SCI[t]=SCI[t]||[]).push([Date.parse(String(q[0]).replace(" ","T")),SC[k]])}}const p=String(l.k||"").split("|");const t=nk(l.h||p[1])+"|"+nk(l.a||p[2]);const d=Date.parse(String(p[0]||"").replace(" ","T"))||Date.parse(l.ko);const c=(SCI[t]||[]).filter(x=>!isNaN(d)&&Math.abs(x[0]-d)<=36*3600e3);return c.length===1?c[0][1]:null}catch(e){return null}}/*[29zz1425]*/function legRes(l){const s=SC[l.k]||scFb(l);if(!s)return null;let ok=true,un=false;String(l.c).split("&").forEach(x=>{const r=pass(x,s[0],s[1]);if(r===false)ok=false;if(r===null)un=true});return{r:ok?(un?null:"W"):"L",s:s[0]+"-"+s[1]}}
 function hm(ko){const d=new Date(ko);return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short"})+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
 function svTxt(s){return(s.L?s.L.map(l=>`${hm(l.ko)}  ${l.h} - ${l.a}  ${lab(l.c)} @${(+l.o).toFixed(2)}`):s.legs).join("\n")+`\nTotal odds ${s.tot} · ${s.ser} · teepeeteep.com`}
 const ICP='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
