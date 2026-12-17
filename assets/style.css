@@ -278,6 +278,8 @@ html.t3gl .card,html.t3gl .box,html.t3gl .pred,html.t3gl .hero,html.t3gl .spside
 /* [29zz832] her 19:26 "animatia ... iar usor sacadat": cheaper layer over the live stadium - one fine text shadow (no 8px blur),
    one thin outline on the big numbers (no 5px blur), the header without backdrop blur (it was re-blurred every frame) */
 html.t3gl main{text-shadow:0 1px 2px rgba(0,0,0,.8)}
+/* [29zz1486] her 17-Dec 01:44 'win si lost precum si scorul nu sunt lizibile, sunt blurate': no dark shadow on dark text over a bright label */
+html.t3gl main .sc77,html.t3gl main .bgbet .kz1042,html.t3gl main .ggk,html.t3gl main .new,html.t3gl main .lt726 .tb .ok,html.t3gl main .lb726 .cp.ok,html.t3gl main .lvmut.on,html.t3gl main .lvarh.on,html.t3gl main .ch22,html.t3gl main .b22o,html.t3gl main .t3gnb,html.t3gl main .t3m1018 details[open] summary,html.t3gl main span[style*="background:#4ade80"],html.t3gl main span[style*="background:#f87171"],html.t3gl main span[style*="background: rgb(74, 222, 128)"],html.t3gl main span[style*="background: rgb(248, 113, 113)"]{text-shadow:none!important}
 /* [29zz826] her 14:09 'cifra de rating ... prea transparenta si ilizibila': the reading shadow of 821 showed THROUGH the gradient-clipped
    text (rating number, scorer / form big numbers) and greyed it - those texts get no text shadow, a drop-shadow outline instead, brighter colours */
 html.t3gl .rtg678 .r1 b,html.t3gl .sfc .sfo,html.t3gl .sfc .sfdg,html.t3gl .t2c .t2sc{text-shadow:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.9))}
