@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<title>Ticket Archive · teepeeteep.com</title>
+<link rel="stylesheet" href="https://onoffice2026.github.io/THETEEP3/assets/x1260/838e574f79a4b6b7.css">
+<style>
+.hero{position:relative;padding:26px max(4vw,16px) 0;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/tpt_stadium.jpg) center 38%/cover no-repeat;filter:saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 340px at 50% 18%,rgba(6,9,20,.15),rgba(6,9,20,.7) 70%),linear-gradient(180deg,rgba(6,9,20,.35),rgba(6,9,20,.2) 40%,var(--bg) 98%)}
+.top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;max-width:1088px;margin:0 auto}
+.top .tpt{font-size:24px}.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--mut);text-decoration:none;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--bd2)}.nav a.on{color:var(--ink);border-color:var(--bd);background:rgba(139,92,246,.12)}
+.hg{max-width:1088px;margin:34px auto 0}
+.kick{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#b9a8f8;display:flex;align-items:center;gap:8px}.kick i{width:5px;height:5px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+h1{font-weight:100;font-size:clamp(28px,3.8vw,44px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.02em}h1 b{font-weight:300;background:linear-gradient(90deg,#fff,#c4b5fd 60%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:#9aa3c4;max-width:60ch;margin:0;font-size:12px;line-height:1.7;font-weight:300}
+.stats{max-width:1088px;margin:24px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(167,139,250,.22);border-bottom:1px solid var(--bd2)}
+.stats div{padding:12px 6px 10px 18px;border-left:1px solid var(--bd2)}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:clamp(20px,2.4vw,28px);font-weight:100}.stats span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#7f89ab}
+.wrap{max-width:1088px;width:calc(100% - 2*max(4vw,16px));margin:0 auto;padding:22px 0 70px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.fl button{height:28px;padding:0 13px;border:1px solid var(--bd2);border-radius:999px;background:none;color:var(--mut);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.fl button.on{color:var(--ink);border-color:var(--bd);background:rgba(139,92,246,.14)}
+.al{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}
+.ac{border:1px solid var(--bd2);border-radius:14px;padding:14px 16px 10px;background:var(--pan);position:relative}
+.ac.won{border-color:rgba(110,231,183,.28)}.ac.lost{border-color:rgba(252,165,165,.26)}
+.ac .r{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--mut)}
+.ac b.t{font-size:24px;font-weight:200}.ac small{color:var(--mut);font-size:11px}
+.stt{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;font-size:9px;letter-spacing:.16em;border:1px solid var(--bd2)}
+.stt.won{color:var(--ok);border-color:rgba(110,231,183,.4)}.stt.lost{color:var(--bad);border-color:rgba(252,165,165,.4)}
+.ac ol{list-style:none;margin:10px 0 0;padding:0;font-size:12px}
+.ac li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--bd2);align-items:baseline}
+.ac li .xt{color:var(--mut);font-size:10.5px}.ac li .xm small{display:block;color:var(--mut);font-size:10.5px}
+.ac li .xr{font-size:11px;color:var(--mut);white-space:nowrap}.ac li.w .xr{color:var(--ok)}.ac li.l .xr{color:var(--bad)}.ac li.l .xm{color:#fecaca}
+.ac ul.old{list-style:none;margin:10px 0 0;padding:0;font-size:12px;color:#c9cee3}.ac ul.old li{display:block;border-top:1px solid var(--bd2);padding:6px 0}
+.ab{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd2)}
+.ab button{height:26px;padding:0 11px;border:1px solid var(--bd2);border-radius:8px;background:none;color:#c9cee3;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.ab button:hover{border-color:var(--bd);color:var(--ink)}.ab button.del{margin-left:auto;color:var(--bad)}.ab button.ok{color:var(--ok)}
+.em{color:var(--mut);font-size:12.5px;font-weight:300;line-height:1.7}.em a{color:var(--v3)}
+footer{border-top:1px solid var(--bd2);padding:22px max(4vw,16px);color:var(--mut);font-size:10.5px;text-align:center;letter-spacing:.04em;font-weight:300}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.al{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top">
+    <a href="en/index.html" style="text-decoration:none"><span class="tpt">teep<span class="tpe">ee</span>teep<span class="tpc">.com</span></span></a>
+    <nav class="nav"><a href="en/index.html">All matches</a><a href="ticket-generator.html">Ticket Generator</a><a class="on" href="ticket-archive.html">Ticket Archive</a></nav>
+  </div>
+  <div class="hg">
+    <div class="kick"><i></i><span>Settled and finished tickets</span></div>
+    <h1>Ticket <b>archive</b></h1>
+    <p class="lede">The tickets you moved here from the Ticket Generator, newest first, with the result of every pick. They stay in this browser only.</p>
+  </div>
+  <div class="stats">
+    <div><b class="n" id="s1">0</b><span>archived</span></div>
+    <div><b class="n" id="s2">0</b><span>won</span></div>
+    <div><b class="n" id="s3">0</b><span>lost</span></div>
+    <div><b class="n" id="s4">-</b><span>won of settled</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="fl" id="fl"><button class="on" data-f="all">All</button><button data-f="WON">Won</button><button data-f="LOST">Lost</button><button data-f="OPEN">Not settled</button></div>
+  <div class="al" id="al"></div>
+</main>
+<footer><span class="tpt">teep<span class="tpe">ee</span>teep<span class="tpc">.com</span></span> &middot; Data-driven football analyser &middot; chances are estimates, not promises &middot; 18+</footer>
+<script>
+(function(){
+var AK="tpt_tg_archive",SK="tpt_tg_saved",F="all",EXP={};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
+function get(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function put(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true}catch(e){return false}}
+function hm(ko){var d=new Date(ko);if(isNaN(d))return"";return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short"})+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function when(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})}
+function key(x){return x.ser+"|"+x.made}
+function txt(x){var L=x.legs?x.legs.map(function(l){return hm(l.ko)+"  "+l.h+" - "+l.a+"  "+l.t+" @"+(+l.o).toFixed(2)+(l.s?"  ("+l.s+(l.r==="W"?" won":l.r==="L"?" lost":"")+")":"")}):(x.old||[]);return L.join("\n")+"\nTotal odds "+x.tot+" · "+x.ser+" · teepeeteep.com"}
+function card(x,i){var cl=x.st==="WON"?"won":x.st==="LOST"?"lost":"",body;
+ if(x.legs)body="<ol>"+x.legs.map(function(l){var c=l.r==="W"?"w":l.r==="L"?"l":"";return'<li class="'+c+'"><span class="xt">'+esc(hm(l.ko))+'</span><span class="xm">'+esc(l.h)+" – "+esc(l.a)+"<small>"+esc(l.t)+" @"+(+l.o).toFixed(2)+'</small></span><span class="xr">'+(l.s?esc(l.s)+(l.r==="W"?" ✓":l.r==="L"?" ✗":""):"no result")+"</span></li>"}).join("")+"</ol>";
+ else body='<ul class="old">'+(x.old||[]).map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+"</ul>";
+ return'<div class="ac '+cl+'"><div class="r"><span class="n">'+esc(x.ser)+"</span><span>"+esc(x.made)+" · archived "+esc(when(x.at))+'</span></div><b class="t n">'+esc(x.tot)+"</b> <small>"+esc(x.n)+" picks · "+esc(x.ch)+"</small>"
+  +(x.st?'<span class="stt '+cl+'">'+x.st+"</span>":'<span class="stt">NOT SETTLED</span>')+body
+  +'<div class="ab"><button data-cp="'+i+'">Copy</button><button data-rs="'+i+'">Back to saved</button><button class="del" data-dl="'+i+'">'+(EXP[i]?"Sure?":"Delete")+"</button></div></div>"}
+function draw(){var A=get(AK),w=A.filter(function(x){return x.st==="WON"}).length,l=A.filter(function(x){return x.st==="LOST"}).length;
+ document.getElementById("s1").textContent=A.length;document.getElementById("s2").textContent=w;document.getElementById("s3").textContent=l;
+ document.getElementById("s4").textContent=(w+l)?Math.round(100*w/(w+l))+"% ("+w+" of "+(w+l)+")":"-";
+ var idx=[];A.forEach(function(x,i){if(F==="all"||(F==="OPEN"?!x.st:x.st===F))idx.push(i)});
+ document.getElementById("al").innerHTML=idx.length?idx.map(function(i){return card(A[i],i)}).join(""):'<p class="em">'+(A.length?"No ticket in this filter.":'Nothing here yet. In the <a href="ticket-generator.html">Ticket Generator</a>, press “Archive settled tickets” under Saved tickets, or the small archive button on a ticket.')+"</p>";
+ var b=document.querySelectorAll("#fl button");for(var j=0;j<b.length;j++)b[j].className=b[j].getAttribute("data-f")===F?"on":""}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;var A=get(AK),d=b.dataset,x;
+ if(d.f){F=d.f;draw()}
+ else if(d.cp!==undefined){x=A[+d.cp];if(x&&navigator.clipboard)navigator.clipboard.writeText(txt(x)).then(function(){b.classList.add("ok");b.textContent="Copied";setTimeout(function(){b.classList.remove("ok");b.textContent="Copy"},1300)}).catch(function(){})}
+ else if(d.rs!==undefined){x=A[+d.rs];if(!x)return;var S=get(SK),k=key(x);
+  if(!S.some(function(s){return key(s)===k})){var r={ser:x.ser,made:x.made,tot:x.tot,n:x.n,ch:x.ch};
+   if(x.legs){r.L=x.legs.map(function(l){return{k:l.k,h:l.h,a:l.a,ko:l.ko,c:l.c,o:l.o}});r.legs=x.legs.map(function(l){return l.h+" – "+l.a+" · "+l.t+" @"+(+l.o).toFixed(2)})}else r.legs=(x.old||[]).slice();
+   S.unshift(r);if(!put(SK,S.slice(0,24))){b.textContent="Not possible";return}}
+  A.splice(+d.rs,1);put(AK,A);draw()}
+ else if(d.dl!==undefined){var i=+d.dl;if(EXP[i]){A.splice(i,1);put(AK,A);EXP={};draw()}else{EXP={};EXP[i]=1;draw();setTimeout(function(){if(EXP[i]){EXP={};draw()}},3000)}}});
+draw();
+})();
+</script>
+</body>
+</html>
