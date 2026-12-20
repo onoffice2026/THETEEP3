@@ -492,7 +492,7 @@ function drawDays(){
 }
 function legsOk(m){
   return (m.L||[]).filter(l=>{const c=catOf(l.c);if(!S.cats.has(c)||S.off.has(l.c))return false;if(l.p*100<S.pc||l.o*100<S.po)return false;
-    if(S.line!=="any"&&c!=="result"&&!parts(l.c).includes(S.line)&&!(S.line==="O15"&&parts(l.c).includes("O25")))return false;return true}).sort((a,b)=>b.p-a.p);
+    if(S.line!=="any"&&c!=="result"&&!parts(l.c).includes(S.line)&&!(S.line==="O15"&&parts(l.c).includes("O25")))return false;return true}).sort((a,b)=>(b.ch||0)-(a.ch||0)||b.p-a.p);
 }
 function pool(){const now=Date.now(),pk=new Set(T.filter(x=>x.pin).map(x=>x.m.k));return M.filter(m=>S.days.has(ymd(kd(m)))&&kd(m).getTime()>now-6e5&&(!S.lg.size||S.lg.has(m.lig))&&!pk.has(m.k)).map(m=>({m,L:legsOk(m)})).filter(x=>x.L.length)}
 function fitInfo(){const n=pool().length;$("fit").textContent=n+" matches fit";return n}
@@ -500,7 +500,7 @@ let T=[],ser="";
 function build(rand){
   const PIN=T.filter(x=>x.pin),need=Math.max(0,S.n-PIN.length),P=pool(),target=tOdds(S.t);if(P.length<need){$("msg").textContent=`Only ${P.length+PIN.length} matches fit these settings - loosen a floor or light up more days.`;return}
   $("msg").textContent="";
-  let C=P.map(x=>({...x,i:0,j:rand?Math.random()*.08:0})).sort((a,b)=>(b.L[0].p+b.j)-(a.L[0].p+a.j));
+  let C=P.map(x=>({...x,i:0,j:rand?Math.random()*.08:0})).sort((a,b)=>((b.L[0].ch||0)-(a.L[0].ch||0))||((b.L[0].p+b.j)-(a.L[0].p+a.j)));
   let pick=C.slice(0,need),rest=C.slice(need);
   const pinO=PIN.reduce((s,x)=>s*x.L[x.i].o,1),tot=()=>pick.reduce((s,x)=>s*x.L[x.i].o,pinO);
   for(let k=0;k<400;k++){const t=tot();if(t>=target*.9&&t<=target*1.15)break;let best=null,score=-1e9;
