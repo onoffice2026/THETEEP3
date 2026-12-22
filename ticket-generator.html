@@ -769,10 +769,10 @@ B.onclick=function(){var v=on()?0:1;put("tpt_adria",v);if(v)put("tpt_adria_sent"
 document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#save"))setTimeout(send,600)});
 label();setTimeout(send,2500);
 })();</script>
-<style id="tgc1526">#tc1526{position:fixed;inset:0;z-index:99999;background:rgba(4,6,16,.97);overflow:auto;padding:0 0 40px}
-#tc1526 .h{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px);background:#070a17;border-bottom:1px solid rgba(167,139,250,.25);z-index:2}
+<style id="tgc1526">#tc1526{position:fixed;inset:0;z-index:99999;background:rgba(6,9,20,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:auto;padding:0 0 40px}
+#tc1526 .h{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px);background:rgba(7,10,23,.55);z-index:2}
 #tc1526 button{border:1px solid rgba(167,139,250,.4);background:transparent;color:#ddd6fe;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:12px}
-#tc1526 .i{max-width:940px;margin:22px auto 0;padding:0 8px}
+#tc1526 .i{max-width:1180px;margin:14px auto 0;padding:0 8px}
 #tc1526 .s{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;color:#eef0fb;font-size:14px;padding:8px 12px;border:1px solid rgba(167,139,250,.25);border-radius:12px;background:rgba(139,92,246,.08)}
 #tc1526 iframe{width:100%;height:720px;border:0;display:block}
 #tc1526 .no{color:#8e97b5;font-size:13px;padding:10px 12px}
@@ -797,7 +797,7 @@ function open(legs){
   legs.forEach(function(l){
    var k=l.k;if(!k){for(var q in I){var p=q.split("|");if(p[1]+" – "+p[2]===l.name){k=q;break}}}
    var d=document.createElement("div");d.className="i";
-   if(l.c)d.innerHTML='<div class="s"><span>'+esc(l.h+" – "+l.a)+' · <b>'+esc(lab(l.c))+'</b> @'+(+l.o).toFixed(2)+'</span><b>'+esc(res(l.c,SC[k]))+'</b></div>';
+   if(l.c){var r_=res(l.c,SC[k]);if(r_)d.innerHTML='<div class="s" style="justify-content:flex-end"><b>'+esc(r_)+'</b></div>'}
    else if(l.sel)d.innerHTML='<div class="s"><span>'+esc(l.name)+' · <b>'+esc(l.sel)+'</b></span></div>';
    if(I[k]){var f=document.createElement("iframe");f.loading="lazy";f.src="en/tc/"+I[k];f.title=l.name||l.h;
     f.onload=function(){try{var b=f.contentDocument.body,fit=function(){f.style.height=(b.scrollHeight+12)+"px"};fit();setTimeout(fit,700);b.addEventListener("click",function(){setTimeout(fit,120)})}catch(e){}};d.appendChild(f)}
