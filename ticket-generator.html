@@ -251,6 +251,23 @@ html body.m-a2 .gen:hover{box-shadow:0 0 8px rgba(74,222,128,.28)!important}
 body.m-a2 input[type=range]{accent-color:#4ade80!important}
 body.m-a2 input[type=range]::-webkit-slider-thumb{background:#4ade80!important}body.m-a2 input[type=range]::-moz-range-thumb{background:#4ade80!important}
 body.m-a2 input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#4ade80,#4ade80)!important}
+/* tgm1559 */
+.tgm button[data-mode=a1]{--c:#d8ac12!important;border-color:#d8ac12!important;color:#d8ac12!important}
+.tgm button[data-mode=a2]{--c:#22b85a!important;border-color:#22b85a!important;color:#22b85a!important}
+html .tgm button.on[data-mode=a1]{background:#d8ac12!important;color:#1a1403!important;box-shadow:none!important}
+html .tgm button.on[data-mode=a2]{background:#22b85a!important;color:#03140a!important;box-shadow:none!important}
+html body.m-a1 .gen,html body.m-a1 button.gen,html body.m-a1 .go .gen{background:#d8ac12!important;background-image:none!important;box-shadow:none!important;color:#1a1403!important;filter:none!important}
+html body.m-a2 .gen,html body.m-a2 button.gen,html body.m-a2 .go .gen{background:#22b85a!important;background-image:none!important;box-shadow:none!important;color:#03140a!important;filter:none!important}
+html body.m-a1 .gen:hover,html body.m-a2 .gen:hover{box-shadow:none!important;filter:brightness(1.08)!important}
+html body.m-a1 .tk{border-color:#d8ac12!important;box-shadow:none!important}
+html body.m-a2 .tk{border-color:#22b85a!important;box-shadow:none!important}
+html body.m-a1 .tk>*:first-child{background:linear-gradient(120deg,rgba(216,172,18,.16),rgba(216,172,18,.04))!important}
+html body.m-a2 .tk>*:first-child{background:linear-gradient(120deg,rgba(34,184,90,.18),rgba(34,184,90,.05))!important}
+html body.m-a1 #rc{stroke:#d8ac12!important}html body.m-a2 #rc{stroke:#22b85a!important}
+html body.m-a1 input[type=range]{accent-color:#d8ac12!important}html body.m-a2 input[type=range]{accent-color:#22b85a!important}
+html body.m-a1 input[type=range]::-webkit-slider-thumb{background:#d8ac12!important}html body.m-a2 input[type=range]::-webkit-slider-thumb{background:#22b85a!important}
+html body.m-a1 input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#d8ac12,#d8ac12)!important}
+html body.m-a2 input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#22b85a,#22b85a)!important}
 </style></head>
 <body>
 
@@ -639,6 +656,7 @@ $("save").onclick=()=>{if(!T.length)return;SV.unshift({ser,made:new Date().toLoc
  deco()}
 /* [29zz1524] three generator types */
 {const COMP={a1:{"1":[{"X2":1},68.7,1.41,243],"2":[{"1":1,"X2":1},47.4,2.06,211],"3":[{"U35":2,"X2":1},32.2,2.9,171],"4":[{"U35":3,"X2":1},22.5,4.06,142],"5":[{"GG":1,"U35":3,"X2":1},16.3,6.44,141],"6":[{"1":1,"U35":5},11.3,8.59,106],"7":[{"1":1,"U35":5,"X2":1},8.1,12.19,99],"8":[{"1":1,"GG":2,"U35":5},7.5,21.46,106],"9":[{"1":1,"GG":2,"H1O05":1,"U35":5},5.1,30.6,98],"10":[{"1":4,"GG":2,"H1O05":1,"U35":3},0.0,50.39,102],"11":[{"1":3,"GG":2,"H1O05":1,"U35":5},0.0,65.48,94],"12":[{"1":1,"GG":2,"H1O05":1,"O25":3,"U35":4,"X2":1},2.9,122.66,105]},a2:{"1":[{"X2":1},69.0,1.41,245],"2":[{"1":1,"X2":1},46.9,2.06,213],"3":[{"1":1,"H1O05":1,"X2":1},33.5,2.94,173],"4":[{"1":1,"O25":2,"X2":1},18.6,5.13,172],"5":[{"1":1,"H1O05":3,"O25":1},18.2,6.4,99],"6":[{"1":2,"H1O05":3,"O25":1},10.4,9.59,96],"7":[{"1":2,"GG":1,"H1O05":3,"O25":1},5.2,15.02,96],"8":[{"1":2,"GG":1,"H1O05":3,"O25":2},3.3,23.65,92],"9":[{"1":3,"GG":2,"H1O05":4},4.3,33.53,69],"10":[{"1":3,"GG":2,"H1O05":4,"O25":1},4.3,50.75,69],"11":[{"1":2,"GG":3,"H1O05":3,"O25":2,"X2":1},1.1,86.45,87],"12":[{"1":2,"GG":3,"H1O05":3,"O25":3,"X2":1},1.2,141.78,84]}};
+const ALT={a1:{"1":[[{"H1O05":1},61.8,1.44,267]],"2":[[{"U35":2},46.2,2.02,223],[{"U35":1,"X2":1},42.5,2.02,212]],"3":[[{"U35":3},30.2,2.9,162],[{"1":1,"O25":1,"X2":1},30.1,3.21,196]],"4":[[{"1":1,"U35":2,"X2":1},21.8,4.23,165],[{"GG":1,"U35":2,"X2":1},19.5,4.56,169]],"5":[[{"1":1,"U35":3,"X2":1},15.9,6.02,138],[{"1":1,"H1O05":1,"O25":1,"U35":1,"X2":1},12.7,6.43,157]],"6":[[{"1":3,"U35":3},9.8,9.33,132],[{"1":1,"GG":1,"U35":3,"X2":1},13.1,9.42,137]],"7":[[{"1":3,"GG":1,"U35":3},6.8,14.63,132],[{"1":1,"GG":1,"U35":5},9.4,13.49,106]],"8":[[{"1":1,"O25":1,"U35":5,"X2":1},5.1,18.19,99],[{"1":1,"H1O05":1,"U35":5,"X2":1},4.3,17.24,93]],"9":[[{"1":3,"GG":2,"H1O05":1,"U35":3},0.8,33.03,118],[{"1":1,"GG":2,"U35":5,"X2":1},6.1,30.44,99]],"10":[[{"1":1,"GG":2,"H1O05":1,"U35":5,"X2":1},4.3,43.31,93],[{"1":3,"GG":1,"H1O05":3,"U35":3},0.0,41.71,79]],"11":[[{"1":4,"GG":2,"H1O05":1,"U35":4},0.0,72.06,94],[{"1":3,"GG":2,"H1O05":3,"U35":3},0.0,66.7,79]],"12":[[{"1":3,"GG":2,"H1O05":3,"O25":1,"U35":3},0.0,100.05,78],[{"1":2,"GG":2,"H1O05":1,"O25":3,"U35":3,"X2":1},1.0,127.7,105]]},a2:{"1":[[{"H1O05":1},61.8,1.44,267]],"2":[[{"H1O05":1,"X2":1},47.1,2.02,187]],"3":[[{"1":1,"O25":1,"X2":1},30.3,3.24,198],[{"O25":1,"X2":2},28.2,3.06,142]],"4":[[{"1":1,"O25":1,"X2":2},20.0,4.44,135],[{"H1O05":1,"O25":2,"X2":1},21.4,5.13,159]],"5":[[{"1":1,"H1O05":1,"O25":2,"X2":1},16.6,7.3,151],[{"H1O05":3,"O25":2},17.5,7.0,97]],"6":[[{"1":1,"H1O05":3,"O25":2},12.6,10.05,95],[{"1":1,"GG":1,"H1O05":1,"O25":2,"X2":1},10.6,11.82,151]],"7":[[{"1":2,"GG":1,"H1O05":4},5.5,14.08,73],[{"1":1,"GG":1,"H1O05":3,"O25":2},7.4,15.99,95]],"8":[[{"1":2,"GG":1,"H1O05":4,"O25":1},5.5,21.26,73],[{"1":2,"GG":2,"H1O05":4},4.1,22.57,73]],"9":[[{"1":2,"GG":2,"H1O05":3,"O25":2},2.2,38.06,92],[{"1":1,"GG":2,"H1O05":3,"O25":2,"X2":1},5.6,36.22,89]],"10":[[{"1":2,"GG":2,"H1O05":4,"O25":2},2.8,55.58,72],[{"1":2,"GG":2,"H1O05":3,"O25":2,"X2":1},2.3,53.95,87]],"11":[[{"1":2,"GG":3,"H1O05":4,"O25":2},1.4,88.38,72]]}};
 Object.assign(LB,{H1O05:"Goal in the 1st half"});
 const MODES=[["a1","Auto 1","with Under 3.5 · up to 12","#facc15","#171204"],["a2","Auto 2","without Under 3.5 · up to 12","#86efac","#07140b"],["man","Manual","up to 30 · your odds","#a78bfa","#ffffff"]];
 let MODE="man";try{const v=localStorage.getItem("tpt_tg_mode");if(MODES.some(x=>x[0]===v))MODE=v}catch(e){}
@@ -664,9 +682,11 @@ desk.parentNode.insertBefore(bar,desk);
 const info=document.createElement("div");info.className="tgm-info";ctl.insertBefore(info,$("nr").closest(".box").nextSibling);
 const hideIds=["cats","ladder","tg","pc","q"];
 const comp=()=>COMP[MODE]&&COMP[MODE][S.n];
-function showInfo(){const c=comp();if(MODE==="man"){info.innerHTML=`Your matches, the <b>highest chance first</b>. Weaker picks come in only as far as needed to reach your target odds.<small>The ring is a cautious estimate: never above 0.95 / total odds.</small>`;return}
+let CUR=null;   /* [29zz1599] what the last build used: a later recipe / substituted picks */
+function showInfo(){const cur=CUR&&CUR.m===MODE&&CUR.n===S.n?CUR:null,c=(cur&&cur.c)||comp();if(MODE==="man"){info.innerHTML=`Your matches, the <b>highest chance first</b>. Weaker picks come in only as far as needed to reach your target odds.<small>The ring is a cautious estimate: never above 0.95 / total odds.</small>`;return}
+ if(cur&&cur.sub){info.innerHTML=`<b>${cur.txt}</b><br>Not a measured composition: no recipe of this size could be filled on the lit days, so ${cur.sub} place${cur.sub>1?"s were":" was"} filled with the best remaining picks.<small>Picks priced 1.40 or more. There is no measurement for this mix.</small>`;return}
  const txt=Object.entries(c[0]).map(([k,v])=>`${v} × ${LB[k]}`).join(" · ");
- info.innerHTML=`<b>${txt}</b><br>Measured on unseen days (07-2025 → 12-2026): won on <b>${c[1].toFixed(1)}%</b> of ${c[3]} days, median odds ${c[2].toFixed(2)}.<small>Picks priced 1.40 or more. The measurement used Adria's selection, so tonight's picks can do differently. Days and leagues still apply.</small>`}
+ info.innerHTML=`<b>${txt}</b><br>${cur&&cur.alt?`Composition no. ${cur.alt} of the same search (the first could not be filled on the lit days). `:""}Measured on unseen days (07-2025 → 12-2026): won on <b>${c[1].toFixed(1)}%</b> of ${c[3]} days, median odds ${c[2].toFixed(2)}.<small>Picks priced 1.40 or more. The measurement used Adria's selection, so tonight's picks can do differently. Days and leagues still apply.</small>`}
 drawN=function(){$("nv").textContent=S.n;$("nr").min=nMin();$("nr").max=nMax();$("nr").value=S.n;$("dots").innerHTML=Array.from({length:nMax()},(_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")};
 function setMode(k){MODE=k;try{localStorage.setItem("tpt_tg_mode",k)}catch(e){}
  document.body.classList.remove("m-a1","m-a2","m-man");document.body.classList.add("m-"+k);
@@ -680,12 +700,23 @@ function cand(){const now=Date.now();return AP.filter(m=>m.A&&S.days.has(ymd(kd(
 function autoFit(){if(MODE!=="man")$("fit").textContent=cand().filter(m=>Object.values(m.A).some(l=>l.o>=1.4)).length+" matches fit"}
 const fit0=fitInfo;fitInfo=function(){const n=fit0();showInfo();autoFit();return n};
 const newSer=()=>ser=(MODE==="man"?"TPT-":MODE==="a1"?"A1-":"A2-")+Math.random().toString(36).slice(2,7).toUpperCase();
-function buildAuto(rand){const c=comp(),P=cand(),used=new Set(),pick=[],short=[];
- const list=k=>P.filter(m=>!used.has(m.k)&&m.A[k]&&m.A[k].o>=1.4).map(m=>({m,l:m.A[k],s:m.A[k].p+(rand?Math.random()*.08:0)})).sort((a,b)=>b.s-a.s);
- const want=Object.entries(c[0]).sort((a,b)=>list(a[0]).length/a[1]-list(b[0]).length/b[1]);
- for(const [k,v] of want){const L=list(k).slice(0,v);L.forEach(x=>{used.add(x.m.k);pick.push({m:x.m,L:[{...x.l,c:k,s:""}],i:0})});if(L.length<v)short.push(`${v-L.length} × ${LB[k]}`)}
- if(short.length){T=[];draw();$("msg").textContent=`Not enough picks for this composition on the lit days: missing ${short.join(", ")}. Light up more days or choose fewer matches.`;return}
- T=pick.sort((a,b)=>kd(a.m)-kd(b.m));newSer();$("msg").textContent="";draw()}
+function buildAuto(rand){const P=cand();   /* [29zz1599] the recipe of this size; if it cannot be filled: the next recipes of the same search; then the best remaining picks */
+ const avail=(k,used)=>P.filter(m=>!used.has(m.k)&&m.A[k]&&m.A[k].o>=1.4).map(m=>({m,l:m.A[k],s:m.A[k].p+(rand?Math.random()*.08:0)})).sort((a,b)=>b.s-a.s);
+ const fill=c=>{const used=new Set(),pick=[];let miss=0;
+  const want=Object.entries(c[0]).sort((a,b)=>avail(a[0],used).length/a[1]-avail(b[0],used).length/b[1]);
+  for(const [k,v] of want){const L=avail(k,used).slice(0,v);L.forEach(x=>{used.add(x.m.k);pick.push({m:x.m,L:[{...x.l,c:k,s:""}],i:0})});miss+=v-L.length}
+  return{pick,used,miss}};
+ const opts=[comp()].concat((ALT[MODE]&&ALT[MODE][S.n])||[]),R=opts.map(fill),ok=R.findIndex(r=>!r.miss);
+ if(ok>=0){T=R[ok].pick.sort((a,b)=>kd(a.m)-kd(b.m));CUR=ok?{m:MODE,n:S.n,c:opts[ok],alt:ok+1}:null;newSer();
+  $("msg").textContent=ok?`The first composition could not be filled on the lit days - composition no. ${ok+1} of the same search is used.`:"";draw();showInfo();return}
+ const b=R.reduce((x,y)=>y.miss<x.miss?y:x,R[0]),cats=[...new Set(Object.values(COMP[MODE]).flatMap(v=>Object.keys(v[0])))],pick=b.pick.slice();
+ const rest=P.filter(m=>!b.used.has(m.k)).map(m=>{let best=null;for(const k of cats){const l=m.A[k];if(l&&l.o>=1.4&&(!best||l.p>best.l.p))best={k,l}}return best&&{m,l:best.l,k:best.k,s:best.l.p+(rand?Math.random()*.08:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
+ const take=rest.slice(0,b.miss);
+ if(take.length<b.miss){T=[];CUR=null;draw();showInfo();$("msg").textContent=`Only ${pick.length+take.length} matches have a usable pick on the lit days, the ticket needs ${S.n}. Light up more days or choose fewer matches.`;return}
+ take.forEach(x=>pick.push({m:x.m,L:[{...x.l,c:x.k,s:""}],i:0}));
+ const cnt={};pick.forEach(x=>{const k=x.L[0].c;cnt[k]=(cnt[k]||0)+1});
+ T=pick.sort((a,b)=>kd(a.m)-kd(b.m));CUR={m:MODE,n:S.n,sub:b.miss,txt:Object.entries(cnt).map(([k,v])=>`${v} × ${LB[k]}`).join(" · ")};newSer();
+ $("msg").textContent=`No composition could be filled on the lit days - ${b.miss} place${b.miss>1?"s were":" was"} filled with the best remaining picks (not a measured composition).`;draw();showInfo()}
 function buildMan(rand){const PIN=T.filter(x=>x.pin),need=Math.max(0,S.n-PIN.length),P=pool(),target=tOdds(S.t);
  if(P.length<need){$("msg").textContent=`Only ${P.length+PIN.length} matches fit these settings - loosen a floor or light up more days.`;return}
  const top=x=>x.L.reduce((b,l,i)=>(l.ch||0)>(x.L[b].ch||0)||((l.ch||0)===(x.L[b].ch||0)&&l.p>x.L[b].p)?i:b,0);
