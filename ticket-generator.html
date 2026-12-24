@@ -769,12 +769,14 @@ B.onclick=function(){var v=on()?0:1;put("tpt_adria",v);if(v)put("tpt_adria_sent"
 document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#save"))setTimeout(send,600)});
 label();setTimeout(send,2500);
 })();</script>
-<style id="tgc1526">#tc1526{position:fixed;inset:0;z-index:99999;background:rgba(6,9,20,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:auto;padding:0 0 40px}
+<style id="tgc1526">/* [29zz1586] her 24-Dec 01:00: the card window shows the live 3D stadium */
+html.tc1526o body>main,html.tc1526o body>header,html.tc1526o body>footer{visibility:hidden}
+#tc1526{position:fixed;inset:0;z-index:99999;background:transparent;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:auto;padding:0 0 40px}
 #tc1526 .h{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(3vw,14px);background:rgba(7,10,23,.55);z-index:2}
 #tc1526 button{border:1px solid rgba(167,139,250,.4);background:transparent;color:#ddd6fe;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:12px}
 #tc1526 .i{max-width:1180px;margin:14px auto 0;padding:0 8px}
 #tc1526 .s{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;color:#eef0fb;font-size:14px;padding:8px 12px;border:1px solid rgba(167,139,250,.25);border-radius:12px;background:rgba(139,92,246,.08)}
-#tc1526 iframe{width:100%;height:720px;border:0;display:block}
+#tc1526 iframe{background:transparent;visibility:hidden;width:100%;height:720px;border:0;display:block}
 #tc1526 .no{color:#8e97b5;font-size:13px;padding:10px 12px}
 #legs .leg,#sl .sc{cursor:pointer}</style>
 <script id="tgc1526s">(function(){
@@ -787,7 +789,7 @@ function res(c,s){if(!s)return "";var h=s[0],a=s[1],g=h+a,ok=true,un=false;Strin
  if(x in T)r=T[x];else if(m)r=m[1]==="O"?g>+m[2]+.5:g<+m[2]+.5;if(r===false)ok=false;if(r===null)un=true});
  return h+"-"+a+(ok?(un?"":" · WON"):" · LOST")}
 function J(u){return fetch(u+"?v="+Date.now()).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})}
-function close(){var o=document.getElementById("tc1526");if(o)o.remove();document.body.style.overflow=""}
+function close(){document.documentElement.classList.remove("tc1526o");var o=document.getElementById("tc1526");if(o)o.remove();document.body.style.overflow=""}
 function open(legs){
  close();
  Promise.all([J("assets/tc.json"),J("assets/sc.json")]).then(function(x){
@@ -800,10 +802,10 @@ function open(legs){
    if(l.c){var r_=res(l.c,SC[k]);if(r_)d.innerHTML='<div class="s" style="justify-content:flex-end"><b>'+esc(r_)+'</b></div>'}
    else if(l.sel)d.innerHTML='<div class="s"><span>'+esc(l.name)+' · <b>'+esc(l.sel)+'</b></span></div>';
    if(I[k]){var f=document.createElement("iframe");f.loading="lazy";f.src="en/tc/"+I[k];f.title=l.name||l.h;
-    f.onload=function(){try{var b=f.contentDocument.body,fit=function(){f.style.height=(b.scrollHeight+12)+"px"};fit();setTimeout(fit,700);b.addEventListener("click",function(){setTimeout(fit,120)})}catch(e){}};d.appendChild(f)}
+    f.onload=function(){try{var dd=f.contentDocument;dd.documentElement.classList.add("t3gl");dd.documentElement.style.setProperty("background","transparent","important");dd.body.style.setProperty("background","transparent","important");f.style.visibility="visible"}catch(e){f.style.visibility="visible"}try{var b=f.contentDocument.body,fit=function(){f.style.height=(b.scrollHeight+12)+"px"};fit();setTimeout(fit,700);b.addEventListener("click",function(){setTimeout(fit,120)})}catch(e){}};d.appendChild(f)}
    else d.insertAdjacentHTML("beforeend",'<div class="no">'+esc(l.c?"":l.name+": ")+'The card for this match is not ready yet.</div>');
    o.appendChild(d)});
-  document.body.appendChild(o);document.body.style.overflow="hidden"})}
+  document.documentElement.classList.add("tc1526o");document.body.appendChild(o);document.body.style.overflow="hidden"})}
 document.addEventListener("click",function(e){
  var t=e.target;if(!t||!t.closest||t.closest("button,a,input,select,label,#tc1526"))return;
  var sc=t.closest("#sl .sc");
