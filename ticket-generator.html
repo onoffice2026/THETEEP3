@@ -701,7 +701,7 @@ function autoFit(){if(MODE!=="man")$("fit").textContent=cand().filter(m=>Object.
 const fit0=fitInfo;fitInfo=function(){const n=fit0();showInfo();autoFit();return n};
 const newSer=()=>ser=(MODE==="man"?"TPT-":MODE==="a1"?"A1-":"A2-")+Math.random().toString(36).slice(2,7).toUpperCase();
 function buildAuto(rand){const P=cand();   /* [29zz1599] the recipe of this size; if it cannot be filled: the next recipes of the same search; then the best remaining picks */
- const avail=(k,used)=>P.filter(m=>!used.has(m.k)&&m.A[k]&&m.A[k].o>=1.4).map(m=>({m,l:m.A[k],s:m.A[k].p+(rand?Math.random()*.08:0)})).sort((a,b)=>b.s-a.s);
+ const avail=(k,used)=>P.filter(m=>!used.has(m.k)&&m.A[k]&&m.A[k].o>=1.4).map(m=>({m,l:m.A[k],s:m.A[k].p+(rand?Math.random()*.08:0)})).sort((a,b)=>((b.l.t||0)-(a.l.t||0))||(b.s-a.s));   /* [29zz1612] the legs in the top 20% of the character score first, then the chance as before (order only) */
  const fill=c=>{const used=new Set(),pick=[];let miss=0;
   const want=Object.entries(c[0]).sort((a,b)=>avail(a[0],used).length/a[1]-avail(b[0],used).length/b[1]);
   for(const [k,v] of want){const L=avail(k,used).slice(0,v);L.forEach(x=>{used.add(x.m.k);pick.push({m:x.m,L:[{...x.l,c:k,s:""}],i:0})});miss+=v-L.length}
