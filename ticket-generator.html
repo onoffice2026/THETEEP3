@@ -684,9 +684,9 @@ const hideIds=["cats","ladder","tg","pc","q"];
 const comp=()=>COMP[MODE]&&COMP[MODE][S.n];
 let CUR=null;   /* [29zz1599] what the last build used: a later recipe / substituted picks */
 function showInfo(){const cur=CUR&&CUR.m===MODE&&CUR.n===S.n?CUR:null,c=(cur&&cur.c)||comp();if(MODE==="man"){info.innerHTML=`Your matches, the <b>highest chance first</b>. Weaker picks come in only as far as needed to reach your target odds.<small>The ring is a cautious estimate: never above 0.95 / total odds.</small>`;return}
- if(cur&&cur.sub){info.innerHTML=`<b>${cur.txt}</b><br>Not a measured composition: no recipe of this size could be filled on the lit days, so ${cur.sub} place${cur.sub>1?"s were":" was"} filled with the best remaining picks.<small>Picks priced 1.40 or more. There is no measurement for this mix.</small>`;return}
+ if(cur&&cur.sub){info.innerHTML=`<b>${cur.txt}</b><br>Not a measured composition: no recipe of this size could be filled on the lit days, so ${cur.sub} place${cur.sub>1?"s were":" was"} filled with the best remaining picks.<small>Picks priced 1.40 or more (double-confirmed X2 from 1.25). There is no measurement for this mix.</small>`;return}
  const txt=Object.entries(c[0]).map(([k,v])=>`${v} × ${LB[k]}`).join(" · ");
- info.innerHTML=`<b>${txt}</b><br>${cur&&cur.alt?`Composition no. ${cur.alt} of the same search (the first could not be filled on the lit days). `:""}Measured on unseen days (07-2025 → 12-2026): won on <b>${c[1].toFixed(1)}%</b> of ${c[3]} days, median odds ${c[2].toFixed(2)}.<small>Picks priced 1.40 or more. The measurement used Adria's selection, so tonight's picks can do differently. Days and leagues still apply.</small>`}
+ info.innerHTML=`<b>${txt}</b><br>${cur&&cur.alt?`Composition no. ${cur.alt} of the same search (the first could not be filled on the lit days). `:""}Measured on unseen days (07-2025 → 12-2026): won on <b>${c[1].toFixed(1)}%</b> of ${c[3]} days, median odds ${c[2].toFixed(2)}.<small>Picks priced 1.40 or more (double-confirmed X2 from 1.25). The measurement used Adria's selection, so tonight's picks can do differently. Days and leagues still apply.</small>`}
 drawN=function(){$("nv").textContent=S.n;$("nr").min=nMin();$("nr").max=nMax();$("nr").value=S.n;$("dots").innerHTML=Array.from({length:nMax()},(_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")};
 function setMode(k){MODE=k;try{localStorage.setItem("tpt_tg_mode",k)}catch(e){}
  document.body.classList.remove("m-a1","m-a2","m-man");document.body.classList.add("m-"+k);
@@ -696,12 +696,14 @@ function setMode(k){MODE=k;try{localStorage.setItem("tpt_tg_mode",k)}catch(e){}
 $("mn").onclick=()=>{S.n=Math.max(nMin(),S.n-1);all()};$("mx").onclick=()=>{S.n=Math.min(nMax(),S.n+1);all()};
 const all0=all;all=function(){all0();showInfo();autoFit()};
 let AP=[];
+/* [29zz1659] price floor 1.40; a double-confirmed 1X / X2 leg (t=3) from 1.25 */
+const okO=(k,l)=>l.o>=1.4||((k==="X2"||k==="1X")&&l.t===3&&l.o>=1.25);
 function cand(){const now=Date.now();return AP.filter(m=>m.A&&S.days.has(ymd(kd(m)))&&kd(m).getTime()>now-6e5&&(!S.lg.size||S.lg.has(m.lig)))}
-function autoFit(){if(MODE!=="man")$("fit").textContent=cand().filter(m=>Object.values(m.A).some(l=>l.o>=1.4)).length+" matches fit"}
+function autoFit(){if(MODE!=="man")$("fit").textContent=cand().filter(m=>Object.entries(m.A).some(([k,l])=>okO(k,l))).length+" matches fit"}
 const fit0=fitInfo;fitInfo=function(){const n=fit0();showInfo();autoFit();return n};
 const newSer=()=>ser=(MODE==="man"?"TPT-":MODE==="a1"?"A1-":"A2-")+Math.random().toString(36).slice(2,7).toUpperCase();
 function buildAuto(rand){const P=cand();   /* [29zz1599] the recipe of this size; if it cannot be filled: the next recipes of the same search; then the best remaining picks */
- const avail=(k,used)=>P.filter(m=>!used.has(m.k)&&m.A[k]&&m.A[k].o>=1.4).map(m=>({m,l:m.A[k],s:m.A[k].p+(rand?Math.random()*.08:0)})).sort((a,b)=>((b.l.t||0)-(a.l.t||0))||(b.s-a.s));   /* [29zz1612] the legs in the top 20% of the character score first, then the chance as before (order only) */
+ const avail=(k,used)=>P.filter(m=>!used.has(m.k)&&m.A[k]&&okO(k,m.A[k])).map(m=>({m,l:m.A[k],s:m.A[k].p+(rand?Math.random()*.08:0)})).sort((a,b)=>((b.l.t||0)-(a.l.t||0))||(b.s-a.s));   /* [29zz1612] the legs in the top 20% of the character score first, then the chance as before (order only) */
  const fill=c=>{const used=new Set(),pick=[];let miss=0;
   const want=Object.entries(c[0]).sort((a,b)=>avail(a[0],used).length/a[1]-avail(b[0],used).length/b[1]);
   for(const [k,v] of want){const L=avail(k,used).slice(0,v);L.forEach(x=>{used.add(x.m.k);pick.push({m:x.m,L:[{...x.l,c:k,s:""}],i:0})});miss+=v-L.length}
@@ -710,7 +712,7 @@ function buildAuto(rand){const P=cand();   /* [29zz1599] the recipe of this size
  if(ok>=0){T=R[ok].pick.sort((a,b)=>kd(a.m)-kd(b.m));CUR=ok?{m:MODE,n:S.n,c:opts[ok],alt:ok+1}:null;newSer();
   $("msg").textContent=ok?`The first composition could not be filled on the lit days - composition no. ${ok+1} of the same search is used.`:"";draw();showInfo();return}
  const b=R.reduce((x,y)=>y.miss<x.miss?y:x,R[0]),cats=[...new Set(Object.values(COMP[MODE]).flatMap(v=>Object.keys(v[0])))],pick=b.pick.slice();
- const rest=P.filter(m=>!b.used.has(m.k)).map(m=>{let best=null;for(const k of cats){const l=m.A[k];if(l&&l.o>=1.4&&(!best||l.p>best.l.p))best={k,l}}return best&&{m,l:best.l,k:best.k,s:best.l.p+(rand?Math.random()*.08:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
+ const rest=P.filter(m=>!b.used.has(m.k)).map(m=>{let best=null;for(const k of cats){const l=m.A[k];if(l&&okO(k,l)&&(!best||l.p>best.l.p))best={k,l}}return best&&{m,l:best.l,k:best.k,s:best.l.p+(rand?Math.random()*.08:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
  const take=rest.slice(0,b.miss);
  if(take.length<b.miss){T=[];CUR=null;draw();showInfo();$("msg").textContent=`Only ${pick.length+take.length} matches have a usable pick on the lit days, the ticket needs ${S.n}. Light up more days or choose fewer matches.`;return}
  take.forEach(x=>pick.push({m:x.m,L:[{...x.l,c:x.k,s:""}],i:0}));
