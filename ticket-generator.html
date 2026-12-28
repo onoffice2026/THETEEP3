@@ -410,7 +410,7 @@ body{padding-bottom:76px}}
       <div class="bh"><h2>Per pick</h2><small>the floor for every leg</small></div>
       <div class="rows">
         <div><div class="rl"><span>Minimum chance</span><b class="n" id="pcv">60%</b></div><input type="range" id="pc" min="45" max="92" value="55" aria-label="Minimum chance"></div>
-        <div><div class="rl"><span>Minimum odds</span><b class="n" id="pov">1.20</b></div><input type="range" id="po" min="101" max="200" value="120" aria-label="Minimum odds"></div>
+        <div><div class="rl"><span>Minimum odds</span><b class="n" id="pov">1.20</b></div><input type="range" id="po" min="120" max="200" value="120" aria-label="Minimum odds"></div>
       </div>
     </div>
     <div class="box w">
@@ -491,7 +491,7 @@ const $=id=>document.getElementById(id);
 let M=[],demo=false;
 const S={cats:new Set(["result","goals","combo"]),off:new Set(),line:"any",n:6,t:40,pc:55,po:120,days:new Set(),lg:new Set()};
 try{Object.assign(S,JSON.parse(localStorage.getItem("tpt_tg_s")||"{}"),{cats:new Set(JSON.parse(localStorage.getItem("tpt_tg_c")||'["result","goals","combo"]'))})}catch(e){}
-S.off=new Set();S.days=new Set();S.lg=new Set();
+S.off=new Set();S.days=new Set();S.lg=new Set();S.po=Math.max(120,+S.po||120);/*[29zz1682]*/
 const fold=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const tOdds=v=>Math.round(Math.exp(Math.log(1.5)+(Math.log(1000)-Math.log(1.5))*v/100)*100)/100;
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -627,7 +627,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("mn").onclick=()=>{S.n=Math.max(2,S.n-1);all()};$("mx").onclick=()=>{S.n=Math.min(25,S.n+1);all()};$("nr").oninput=e=>{S.n=+e.target.value;drawN();fitInfo();keep()};
 $("tg").oninput=e=>{S.t=+e.target.value;drawT();keep()};$("pc").oninput=e=>{S.pc=+e.target.value;drawP();fitInfo();keep()};$("po").oninput=e=>{S.po=+e.target.value;drawP();fitInfo();keep()};
 const goT=()=>{if(innerWidth<=980)document.querySelector(".tk").scrollIntoView({behavior:"smooth",block:"start"})};
-$("gen").onclick=()=>{build(false);goT()};function dc5(){const now=Date.now(),C=[];M.forEach(m=>{if(kd(m).getTime()<=now-6e5)return;(m.L||[]).forEach((l,i)=>{if(l.dc&&l.o>1.01&&l.p>0&&l.p<1)C.push({m,i,r:-Math.log(l.p)/Math.log(l.o)})})});C.sort((a,b)=>a.r-b.r);const P=[],u=new Set();let t=1;for(const c of C){if(t>=5)break;if(u.has(c.m.k))continue;u.add(c.m.k);P.push({m:c.m,L:c.m.L,i:c.i});t*=c.m.L[c.i].o}if(!P.length){$("msg").textContent="No DOUBLE CHECKED picks in the next 7 days yet.";return}$("msg").textContent=t<5?"Only "+P.length+" DOUBLE CHECKED picks for now - total odds "+t.toFixed(2)+".":"";T=P.sort((a,b)=>kd(a.m)-kd(b.m));ser="TPT-DC"+Math.random().toString(36).slice(2,5).toUpperCase();draw()}$("dc5").onclick=()=>{dc5();goT()};
+$("gen").onclick=()=>{build(false);goT()};function dc5(){const now=Date.now(),C=[];M.forEach(m=>{if(kd(m).getTime()<=now-6e5||!S.days.has(ymd(kd(m)))||(S.lg.size&&!S.lg.has(m.lig)))return;const L=legsOk(m);L.forEach((l,i)=>{if(l.dc&&l.o>=1.2&&l.p>0&&l.p<1)C.push({m,L,i,r:-Math.log(l.p)/Math.log(l.o)})})});/*[29zz1682]*/C.sort((a,b)=>a.r-b.r);const P=[],u=new Set();let t=1;for(const c of C){if(t>=5)break;if(u.has(c.m.k))continue;u.add(c.m.k);P.push({m:c.m,L:c.L,i:c.i});t*=c.L[c.i].o}if(!P.length){$("msg").textContent="No DOUBLE CHECKED picks fit these settings.";return}$("msg").textContent=t<5?"Only "+P.length+" DOUBLE CHECKED picks for now - total odds "+t.toFixed(2)+".":"";T=P.sort((a,b)=>kd(a.m)-kd(b.m));ser="TPT-DC"+Math.random().toString(36).slice(2,5).toUpperCase();draw()}$("dc5").onclick=()=>{dc5();goT()};
 $("q").oninput=drawRes;$("lq").oninput=drawLg;$("lall").onclick=()=>{S.lg.clear();all()};
 $("mbg").onclick=()=>document.querySelector(".tk").scrollIntoView({behavior:"smooth",block:"start"});$("shuf").onclick=()=>{build(true);goT()};
 $("clr").onclick=()=>{T=[];draw()};
