@@ -83,7 +83,7 @@ function card(x,i){var cl=x.st==="WON"?"won":x.st==="LOST"?"lost":"",body;
  if(x.legs)body="<ol>"+x.legs.map(function(l){var c=l.r==="W"?"w":l.r==="L"?"l":"";return'<li class="'+c+'"><span class="xt">'+esc(hm(l.ko))+'</span><span class="xm">'+esc(l.h)+" – "+esc(l.a)+"<small>"+esc(l.t)+" @"+(+l.o).toFixed(2)+'</small></span><span class="xr">'+(l.s?esc(l.s)+(l.r==="W"?" ✓":l.r==="L"?" ✗":""):"no result")+"</span></li>"}).join("")+"</ol>";
  else body='<ul class="old">'+(x.old||[]).map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+"</ul>";
  return'<div class="ac '+cl+'"><div class="r"><span class="n">'+esc(x.ser)+"</span><span>"+esc(x.made)+" · archived "+esc(when(x.at))+'</span></div><b class="t n">'+esc(x.tot)+"</b> <small>"+esc(x.n)+" picks · "+esc(x.ch)+"</small>"
-  +(x.st?'<span class="stt '+cl+'">'+x.st+"</span>":'<span class="stt">NOT SETTLED</span>')+body
+  +(x.st?'<span class="stt '+cl+'">'+x.st+"</span>":'<span class="stt">NOT SETTLED</span>')+(x.st==="LOST"&&x.legs?' <small style="opacity:.65;font-size:11px;white-space:nowrap">'+x.legs.filter(function(l){return l.r==="W"}).length+" won · "+x.legs.filter(function(l){return l.r==="L"}).length+" lost</small>":"")+body
   +'<div class="ab"><button data-cp="'+i+'">Copy</button><button data-rs="'+i+'">Back to saved</button><button class="del" data-dl="'+i+'">'+(EXP[i]?"Sure?":"Delete")+"</button></div></div>"}
 function draw(){var A=get(AK),w=A.filter(function(x){return x.st==="WON"}).length,l=A.filter(function(x){return x.st==="LOST"}).length;
  document.getElementById("s1").textContent=A.length;document.getElementById("s2").textContent=w;document.getElementById("s3").textContent=l;
