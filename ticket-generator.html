@@ -829,7 +829,7 @@ function res(c,s){if(!s)return "";var h=s[0],a=s[1],g=h+a,ok=true,un=false;Strin
  return h+"-"+a+(ok?(un?"":" · WON"):" · LOST")}
 function J(u){return fetch(u+"?v="+Date.now()).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})}
 function close(){document.documentElement.classList.remove("tc1526o");var o=document.getElementById("tc1526");if(o)o.remove();document.body.style.overflow=""}
-function open(legs){
+function open(legs,idx){
  close();
  Promise.all([J("assets/tc.json"),J("assets/sc.json")]).then(function(x){
   var I=x[0],SC=x[1],o=document.createElement("div");o.id="tc1526";
@@ -844,14 +844,24 @@ function open(legs){
     f.onload=function(){try{var dd=f.contentDocument;dd.documentElement.classList.add("t3gl");dd.documentElement.style.setProperty("background","transparent","important");dd.body.style.setProperty("background","transparent","important");f.style.visibility="visible"}catch(e){f.style.visibility="visible"}try{var b=f.contentDocument.body,fit=function(){f.style.height=(b.scrollHeight+12)+"px"};fit();setTimeout(fit,700);b.addEventListener("click",function(){setTimeout(fit,120)})}catch(e){}};d.appendChild(f)}
    else{var p_=String(k||"").split("|"),nm_=l.name||(p_.length>2?p_[1]+" – "+p_[2]:l.h||"");d.insertAdjacentHTML("beforeend",'<div class="no">'+esc(nm_?nm_+": ":"")+'The card for this match is not available.</div>')}
    o.appendChild(d)});
-  document.documentElement.classList.add("tc1526o");document.body.appendChild(o);document.body.style.overflow="hidden"})}
-document.addEventListener("click",function(e){
+  document.documentElement.classList.add("tc1526o");document.body.appendChild(o);document.body.style.overflow="hidden";
+  /* [29zz1783] idx1783: the card of the clicked match comes up first (the list scrolls to it) */
+  var n1783=+idx||0;if(n1783>0){var T1783=o.querySelectorAll(":scope>.i")[n1783];if(T1783){var stop1783=false,go1783=function(){if(!stop1783&&document.getElementById("tc1526")===o)o.scrollTop=Math.max(0,T1783.offsetTop-56)},st1783=function(){stop1783=true};
+   ["wheel","touchstart","keydown","mousedown"].forEach(function(z){o.addEventListener(z,st1783,{once:true,passive:true})});
+   go1783();[150,400,800,1400,2200,3200].forEach(function(ms){setTimeout(go1783,ms)})}}})}
+/* [29zz1783] double click (not a single click) opens the ticket cards, at the match that was clicked */
+document.addEventListener("dblclick",function(e){
  var t=e.target;if(!t||!t.closest||t.closest("button,a,input,select,label,#tc1526"))return;
  var sc=t.closest("#sl .sc");
- if(sc){var i=Array.prototype.indexOf.call(sc.parentNode.querySelectorAll(":scope>.sc"),sc),s=get("tpt_tg_saved")[i];
-  if(s&&s.L)open(s.L);return}
- if(t.closest("#legs .leg")){var L=Array.prototype.map.call(document.querySelectorAll("#legs .leg .mt"),function(m){
-   var n=m.cloneNode(true),p=n.querySelector(".pin");if(p)p.remove();var li=m.closest(".leg"),k=li&&li.querySelector(".pk");return {name:n.textContent.trim(),sel:k?k.textContent.trim():""}});if(L.length)open(L)}
+ if(sc){var i=Array.prototype.indexOf.call(sc.parentNode.querySelectorAll(":scope>.sc"),sc),s=get("tpt_tg_saved")[i],x=t.closest(".xl li,ul li"),j=0;
+  if(x&&x.parentNode){j=Array.prototype.indexOf.call(x.parentNode.querySelectorAll(":scope>li"),x);if(j<0)j=0}
+  try{window.getSelection().removeAllRanges()}catch(z){}
+  if(s&&s.L)open(s.L,j);return}
+ var lg=t.closest("#legs .leg");
+ if(lg){var L=Array.prototype.map.call(document.querySelectorAll("#legs .leg .mt"),function(m){
+   var n=m.cloneNode(true),p=n.querySelector(".pin");if(p)p.remove();var li=m.closest(".leg"),k=li&&li.querySelector(".pk");return {name:n.textContent.trim(),sel:k?k.textContent.trim():""}});
+  try{window.getSelection().removeAllRanges()}catch(z){}
+  if(L.length)open(L,Math.max(0,Array.prototype.indexOf.call(document.querySelectorAll("#legs .leg"),lg)))}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 })();</script>
