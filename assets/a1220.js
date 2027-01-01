@@ -74,8 +74,14 @@ function gol(){document.querySelectorAll('main .card').forEach(function(c){if(c.
  c.classList.add('tip1220h');var h=c.previousElementSibling,n=c.nextElementSibling;if(h&&h.tagName==='H2'&&!(n&&n.classList&&n.classList.contains('card')))h.classList.add('tip1220h')})}
 function mem(el){try{var c=el.closest('[data-cp],.s671,.lt726,.card,.sta');var fv=c?c.querySelector('.fv1220,.spc1220'):null;
  sessionStorage.setItem('b1225',JSON.stringify({u:location.href,t:(document.querySelector('h1')||{}).textContent||document.title.split('|')[0],c:getComputedStyle(document.documentElement).getPropertyValue('--pc1220').trim(),f:fv?curat(fv.textContent):''}))}catch(x){}}
-document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('.tm1220[data-u]');if(t){mem(t);ev.preventDefault();ev.stopPropagation();location.href=t.getAttribute('data-u');return}
+/* [29zz1782] her 19:39: touching a card no longer opens the match page - only a DOUBLE CLICK does, on every page (team / match names, cards with their own onclick, cards that are links; small explicit links such as 'Full card' keep the single click) */
+function dbl1782(ev){var e=ev.target;if(!e||!e.closest)return null;var t=e.closest('.tm1220[data-u]');if(t)return {el:t,u:t.getAttribute('data-u')};
+ if(e.closest('button,select,input,textarea,label,summary'))return null;
+ var c=e.closest('[onclick]');if(c){if(!c.hasAttribute('onkeydown')&&/location|open\(/.test(c.getAttribute('onclick')||''))return {el:c,f:1};return null}
+ var a=e.closest('a[href]');if(a&&/(^|\/)(match|article|sp)\//.test(a.getAttribute('href')||'')&&(a.matches('[class*="card"]')||a.querySelector('.card,.ccard,.lig')))return {el:a,u:a.href};return null}
+document.addEventListener('click',function(ev){if(dbl1782(ev)){ev.preventDefault();ev.stopPropagation();return}
  var a=ev.target.closest&&ev.target.closest('a[href]');if(a&&/(^|\/)(match|article|sp)\//.test(a.getAttribute('href')||''))mem(a)},true);
+document.addEventListener('dblclick',function(ev){var r=dbl1782(ev);if(!r)return;ev.preventDefault();ev.stopPropagation();try{window.getSelection().removeAllRanges()}catch(x){}mem(r.el);if(r.f){if(r.el.onclick)r.el.onclick(ev)}else location.href=r.u},true);
 var B=null;try{if(/\/(match|article|sp)\//.test(location.pathname))B=JSON.parse(sessionStorage.getItem('b1225')||'null')}catch(x){}
 if(B&&B.c)document.documentElement.style.setProperty('--pc1220',B.c);
 function back(){if(!/\/(match|article|sp)\//.test(location.pathname)||document.getElementById('bk1225'))return;var m=document.querySelector('main');if(!m)return;
