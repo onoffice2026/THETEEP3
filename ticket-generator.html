@@ -863,6 +863,20 @@ document.addEventListener("dblclick",function(e){
   try{window.getSelection().removeAllRanges()}catch(z){}
   if(L.length)open(L,Math.max(0,Array.prototype.indexOf.call(document.querySelectorAll("#legs .leg"),lg)))}
 });
+/* [29zz1789] her 01:17 "fa linkuri catre pagina meciului pe ticketul generat": every match of the generated ticket is a link to its card page (en/tc/<id>.html).
+   Double click opens it in a new tab (her double-click rule); right click / middle click "open in a new tab" work because it is a real link. */
+(function(){var I1789=null,busy1789=false;
+ function nm(m){var n=m.cloneNode(true),p=n.querySelector(".pin");if(p)p.remove();return n.textContent.trim()}
+ function gasit(I,name){var best=null,bd="";for(var q in I){var p=q.split("|");if(p.length>2&&p[1]+" \u2013 "+p[2]===name&&(best===null||(p[0]>=new Date(Date.now()-864e5).toISOString().slice(0,10)&&(bd<new Date(Date.now()-864e5).toISOString().slice(0,10)||p[0]<bd)))){best=I[q];bd=p[0]}}return best}
+ function leaga(){if(busy1789)return;var L=document.querySelectorAll("#legs .leg .mt:not(.lk1789)");if(!L.length)return;
+  if(I1789===null){busy1789=true;J("assets/tc.json").then(function(x){I1789=x||{};busy1789=false;leaga()});return}
+  Array.prototype.forEach.call(L,function(m){m.classList.add("lk1789");var f=gasit(I1789,nm(m));if(!f)return;
+   var a=document.createElement("a");a.className="mlk1789";a.href="en/tc/"+f;a.target="_blank";a.rel="noopener";a.title="Double click: the card of the match (new tab)";
+   var p=m.querySelector(".pin"),nodes=Array.prototype.filter.call(m.childNodes,function(c){return c!==p});nodes.forEach(function(c){a.appendChild(c)});m.insertBefore(a,m.firstChild)})}
+ var st=document.createElement("style");st.textContent=".mlk1789{color:inherit;text-decoration:none;cursor:default}.mlk1789:hover{text-decoration:underline dotted;text-underline-offset:3px}";document.head.appendChild(st);
+ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a.mlk1789");if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)e.preventDefault()},true);
+ document.addEventListener("dblclick",function(e){var a=e.target&&e.target.closest&&e.target.closest("a.mlk1789");if(a){e.preventDefault();try{window.getSelection().removeAllRanges()}catch(z){}window.open(a.href,"_blank","noopener")}});
+ var lg=document.getElementById("legs");if(lg){new MutationObserver(function(){leaga()}).observe(lg,{childList:true});leaga()}})();
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 })();</script>
 <script src="assets/cadru1685.js?v=1685" defer></script><style id=rapid1699>html.sc1699 .am-fl i,html.sc1699 .am-fl:after,html.sc1699 .t3k965,.am-flags.off1699 i,.am-flags.off1699 .am-fl:after{animation-play-state:paused!important}.am-fl i{animation:none!important}</style><script src="assets/rapid1699.js?v=1699" defer></script><script src="assets/ovl1706.js?v=1706" defer></script></body>

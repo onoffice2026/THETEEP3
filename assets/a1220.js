@@ -83,7 +83,8 @@ function dbl1782(ev){var e=ev.target;if(!e||!e.closest)return null;var t=e.close
  if(e.closest('button,select,input,textarea,label,summary'))return null;
  var tl=e.closest('a[href]');if(tl&&/(^|\/)team\/[^\/]+\.html/.test(tl.getAttribute('href')||'')&&!tl.closest('nav,.nav,header'))return {el:tl,t:tl.textContent,h:tl.href};
  var c=e.closest('[onclick]');if(c){if(!c.hasAttribute('onkeydown')&&/location|open\(/.test(c.getAttribute('onclick')||''))return {el:c,f:1};return null}
- var a=e.closest('a[href]');if(a&&/(^|\/)(match|article|sp)\//.test(a.getAttribute('href')||'')&&(a.matches('[class*="card"]')||a.querySelector('.card,.ccard,.lig')))return {el:a,u:a.href};return null}
+ /* [29zz1790] her 01:46: single click on a card still reacted ('Full card', tc/ cards, *-matches pages, team pages, cards that are links): EVERY link to a match-type page needs the double click; only the menu, the header, the footer and the back link keep the single click */
+ var a=e.closest('a[href]');if(a){var h=a.getAttribute('href')||'';if(/(^|\/)(match|article|sp|tc|team)\/[^\/?#]+\.html|-matches\.html/.test(h)&&!/(^|\/)index\.html/.test(h)&&!a.closest('nav,header,footer,.cnavs,.bk1225,#bk1225,.crumb,.pager'))return {el:a,u:a.href}}return null}
 document.addEventListener('click',function(ev){if(dbl1782(ev)){ev.preventDefault();ev.stopPropagation();return}
  var a=ev.target.closest&&ev.target.closest('a[href]');if(a&&/(^|\/)(match|article|sp)\//.test(a.getAttribute('href')||''))mem(a)},true);
 document.addEventListener('dblclick',function(ev){var r=dbl1782(ev);if(!r)return;ev.preventDefault();ev.stopPropagation();try{window.getSelection().removeAllRanges()}catch(x){}mem(r.el);if(r.t){location.href=(urm(r.t)||{}).u||tcurm(r.t)||r.h;return}if(r.f){if(r.el.onclick)r.el.onclick(ev)}else location.href=r.u},true);
